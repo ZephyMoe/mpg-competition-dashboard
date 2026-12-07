@@ -1,0 +1,80 @@
+division,category,brand,own,owner,sku,size,unit,price_low,price_high,price_mid,egp_per_100,per_unit_label,tier,source,checked
+Cosmetics,Glycerin & skin cream,Glysolid,Yes,Pyramids (Burnus licence),Glycerin cream tube,125,ml,94.99,124.99,109.99,88.0,EGP per 100 ml,Masstige,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Glycerin & skin cream,Glysolid,Yes,Pyramids (Burnus licence),Glycerin cream,250,ml,229.99,229.99,229.99,92.0,EGP per 100 ml,Masstige,Carrefour Egypt,Retailer snapshot 2025-26
+Cosmetics,Glycerin & skin cream,Care & More,Yes,Pyramids,Glycerin soft cream,125,ml,74.99,93.99,84.49,67.6,EGP per 100 ml,Mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Glycerin & skin cream,Care & More,Yes,Pyramids,Glycerin cream,75,ml,55.99,56.5,56.25,75.0,EGP per 100 ml,Mass,Carrefour Egypt,Retailer snapshot 2025-26
+Cosmetics,Glycerin & skin cream,Eva Skin Care,No,Eva Cosmetics (Egypt),Moisturizing glycerine cream,170,g,64.99,74.99,69.99,41.2,EGP per 100 g,Mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Glycerin & skin cream,Nivea,No,Beiersdorf,Nivea Men Creme,150,ml,147.9,249.25,198.57,132.4,EGP per 100 ml,Premium mass,Carrefour Egypt,Retailer snapshot 2025-26
+Cosmetics,Glycerin & skin cream,Starville,No,Starville (Egypt),Whitening skin cream,60,g,130.01,130.01,130.01,216.7,EGP per 100 g,Derma,Talabat,Retailer snapshot 2025-26
+Cosmetics,Body lotion,Glysolid,Yes,Pyramids (Burnus licence),Body lotion Classic,500,ml,184.99,281.99,233.49,46.7,EGP per 100 ml,Masstige,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Body lotion,Vaseline,No,Unilever,Intensive Care lotion,400,ml,215,295,255.0,63.7,EGP per 100 ml,Premium mass,Carrefour Egypt,Retailer snapshot 2025-26
+Cosmetics,Shower gel,Glysolid,Yes,Pyramids (Burnus licence),Shower Care Classic,300,ml,64.99,84.99,74.99,25.0,EGP per 100 ml,Mass,Carrefour Egypt,Retailer snapshot 2025-26
+Cosmetics,Shower gel,Lux,No,Unilever,Shower gel Soft Rose,500,ml,74.99,88.99,81.99,16.4,EGP per 100 ml,Mass,Carrefour Egypt,Retailer snapshot 2025-26
+Cosmetics,Liquid hand soap,Kamill,Yes,Pyramids (Burnus licence),Chamomile liquid soap,500,ml,72,81.9,76.95,15.4,EGP per 100 ml,Mass,Amazon.eg / Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Liquid hand soap,Dettol,No,Reckitt,Original 200ml 2+1,600,ml,324.99,324.99,324.99,54.2,EGP per 100 ml,Premium mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Liquid hand soap,Care Dr. Clean,No,Local,Blue Mist,200,ml,63.5,63.5,63.5,31.8,EGP per 100 ml,Mass,Carrefour Egypt,Retailer snapshot 2025-26
+Cosmetics,Men's hair gel,Man Zone,Yes,Pyramids,Wet Look / Fiber gel,175,g,59.99,71.99,65.99,37.7,EGP per 100 g,Mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Men's hair gel,Hair Code,No,Marico (India),Styling fiber gel,175,ml,86.99,86.99,86.99,49.7,EGP per 100 ml,Mass,Carrefour Egypt,Retailer snapshot 2025-26
+Cosmetics,Men's hair gel,Mr Jo,No,Local,Normal Hold jar,500,ml,69.99,69.99,69.99,14.0,EGP per 100 ml,Value,Carrefour Egypt,Retailer snapshot 2025-26
+Cosmetics,Men's hair gel,Royal,No,Local,Wet Look jar,600,ml,37.99,37.99,37.99,6.3,EGP per 100 ml,Value,Carrefour Egypt,Retailer snapshot 2025-26
+Cosmetics,Men's hair gel,Man Look,No,Local,Spiky gel,250,ml,48,48,48.0,19.2,EGP per 100 ml,Value,Talabat,Retailer snapshot 2025-26
+Cosmetics,Men's hair gel,Fiancée,No,Marico (India),Cream Gel 2-in-1,225,g,54,54,54.0,24.0,EGP per 100 g,Value,Talabat,Retailer snapshot 2025-26
+Cosmetics,Men's hair gel,Vital Care,No,Import,Mega Hold gel,300,ml,279.61,339,309.31,103.1,EGP per 100 ml,Premium,Pricena (Jumia/Amazon.eg),Retailer snapshot 2025-26
+Cosmetics,Shaving foam,Shave Code,Yes,Pyramids,Shaving foam,200,ml,149.99,199.99,174.99,87.5,EGP per 100 ml,Mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Shaving foam,Gillette,No,P&G,Regular foam,200,ml,279.99,279.99,279.99,140.0,EGP per 100 ml,Premium mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Shaving foam,Nivea Men,No,Beiersdorf,Fresh & Cool foam,200,ml,278.5,278.5,278.5,139.2,EGP per 100 ml,Premium mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Shaving foam,Lord,No,Lord (Egypt),Shaving foam,200,ml,80.99,80.99,80.99,40.5,EGP per 100 ml,Mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Deodorant roll-on,Trio,Yes,Pyramids,Roll-on Power 50ml,50,ml,39.99,39.99,39.99,80.0,EGP per 100 ml,Value,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Deodorant roll-on,Trio Pro,Yes,Pyramids,Fresh roll-on men,75,ml,49.99,49.99,49.99,66.7,EGP per 100 ml,Mass,Amazon.eg / Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Deodorant roll-on,Vebix,Yes,Pyramids,72h roll-on,50,ml,54.99,68.99,61.99,124.0,EGP per 100 ml,Mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Deodorant roll-on,Rexona,No,Unilever,Roll-on,50,ml,77.99,77.99,77.99,156.0,EGP per 100 ml,Mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Deodorant roll-on,Nivea,No,Beiersdorf,Fresh Natural roll-on,50,ml,92.5,92.5,92.5,185.0,EGP per 100 ml,Premium mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Deodorant roll-on,Dove,No,Unilever,Original roll-on,50,ml,93.99,93.99,93.99,188.0,EGP per 100 ml,Premium mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Deodorant roll-on,Eva,No,Eva Cosmetics (Egypt),Natural Glow roll-on,60,g,99.99,99.99,99.99,166.6,EGP per 100 g,Mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Deodorant roll-on,Starville,No,Starville (Egypt),Whitening roll-on,60,ml,150,170,160.0,266.7,EGP per 100 ml,Derma,Bloom Pharmacy,Retailer snapshot 2025-26
+Home care,Dishwashing liquid,Fairy,No,P&G,Original 620g,620,g,99.99,114.99,107.49,17.3,EGP per 100 g,Premium,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Dishwashing liquid,Pril,No,Henkel,Green Lemon 600ml,600,ml,46.5,49.99,48.25,8.0,EGP per 100 ml,Mid,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Dishwashing liquid,Oxi,No,ARMA (Egypt),Green Lemon 600ml,600,ml,37.99,44,41.0,6.8,EGP per 100 ml,Value-mid,Talabat,Retailer snapshot 2025-26
+Home care,Dishwashing liquid,Vats,No,Local,Green Lemon 1L,1000,ml,54.99,54.99,54.99,5.5,EGP per 100 ml,Value,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Dish liquid family size,Pril,No,Henkel,4L,4000,ml,189.99,189.99,189.99,4.7,EGP per 100 ml,Mid,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Dish liquid family size,Feba,No,ADCO (Egypt),Lemon 4L,4000,ml,215,219.5,217.25,5.4,EGP per 100 ml,Value,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Dish liquid family size,Cetris,No,Local,4kg (promo),4000,g,170,170,170.0,4.2,EGP per 100 g,Value,Jumia,Retailer snapshot 2025-26
+Home care,Dish liquid family size,Shiny,No,Carrefour private label,Lemon 4L,4000,ml,89.99,114.99,102.49,2.6,EGP per 100 ml,Private label,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Dish liquid family size,Fairy,No,P&G,Lemon 2L,2000,ml,259.99,291.99,275.99,13.8,EGP per 100 ml,Premium,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Multipurpose cleaner,Motion,Yes,Pyramids,Multipurpose 1L,1000,ml,63.5,63.5,63.5,6.3,EGP per 100 ml,Mid,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Multipurpose cleaner,Clorox,No,HCPC (Clorox JV),Multipurpose 1L,1000,ml,37,38.5,37.75,3.8,EGP per 100 ml,Mass,Talabat,Retailer snapshot 2025-26
+Home care,Multipurpose cleaner,Clorox 5x1,No,HCPC (Clorox JV),5x1 disinfecting 700ml,700,ml,57.5,57.5,57.5,8.2,EGP per 100 ml,Mass,Talabat,Retailer snapshot 2025-26
+Home care,Multipurpose cleaner,Dettol,No,Reckitt,Floor cleaner 1.8L x2,3600,ml,439.95,439.95,439.95,12.2,EGP per 100 ml,Premium,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Kitchen degreaser,Hui,Yes,Pyramids,Kitchen degreaser 500ml,500,ml,54.6,62.5,58.55,11.7,EGP per 100 ml,Mid,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Kitchen degreaser,Motion,Yes,Pyramids,Kitchen degreaser 500ml,500,ml,59.99,62.5,61.25,12.2,EGP per 100 ml,Mid,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Kitchen degreaser,Mr Muscle,No,SC Johnson,Kitchen 500ml,500,ml,177.99,184.99,181.49,36.3,EGP per 100 ml,Premium,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Kitchen degreaser,Clorox,No,HCPC (Clorox JV),Spray 500ml,500,ml,112.99,112.99,112.99,22.6,EGP per 100 ml,Mass,Talabat,Retailer snapshot 2025-26
+Home care,Kitchen degreaser,Dettol,No,Reckitt,Kitchen trigger 500ml,500,ml,246.4,403.25,324.82,65.0,EGP per 100 ml,Premium,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Bathroom cleaner,Hui,Yes,Pyramids,Bathroom 500ml,500,ml,49.99,54.99,52.49,10.5,EGP per 100 ml,Mid,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Bathroom cleaner,Mr Muscle,No,SC Johnson,Bathroom 500ml,500,ml,189.99,189.99,189.99,38.0,EGP per 100 ml,Premium,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Bathroom cleaner,Harpic,No,Reckitt,Bathroom 700ml,700,ml,348.5,358.99,353.75,50.5,EGP per 100 ml,Premium,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Glass cleaner,Hui,Yes,Pyramids,Glass Jasmine 500ml,500,ml,39.99,39.99,39.99,8.0,EGP per 100 ml,Mid,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Glass cleaner,Windex,No,SC Johnson,Glass 500ml,500,ml,68.99,73.99,71.49,14.3,EGP per 100 ml,Premium,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Glass cleaner,Carrefour Original,No,Carrefour private label,Glass 500ml,500,ml,54.99,54.99,54.99,11.0,EGP per 100 ml,Private label,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Glass cleaner,My Choice,No,Carrefour private label,Glass 600ml,600,ml,39.99,39.99,39.99,6.7,EGP per 100 ml,Private label,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Air freshener,Motion,Yes,Pyramids,Aerosol 400ml,400,ml,68.99,69.99,69.49,17.4,EGP per 100 ml,Mid,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Air freshener,Glade,No,SC Johnson (Cairo plant),Aerosol 300ml,300,ml,74.99,89.99,82.49,27.5,EGP per 100 ml,Mass,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Air freshener,Areon,No,Import,Aerosol 300ml,300,ml,241.99,241.99,241.99,80.7,EGP per 100 ml,Premium,Pricena (Jumia/Amazon.eg),Retailer snapshot 2025-26
+Home care,Wood polish,Motion,Yes,Pyramids,Wood polish 500ml,500,ml,65.25,67.99,66.62,13.3,EGP per 100 ml,Mid,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Wood polish,Pledge,No,SC Johnson (Cairo plant),Aerosol 400ml,400,ml,86.95,87.99,87.47,21.9,EGP per 100 ml,Mass,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Shoe polish liquid,Crown,Yes,Pyramids,Self-shine liquid 75ml,75,ml,28.6,45.5,37.05,49.4,EGP per 100 ml,Mid,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Shoe polish liquid,Kiro,No,Local,Liquid 75ml,75,ml,19,30,24.5,32.7,EGP per 100 ml,Value,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Shoe care specialty,Crown,Yes,Pyramids,Suede / sneaker cleaner 125ml,125,ml,45.99,58.99,52.49,42.0,EGP per 100 ml,Mid,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Drain cleaner,Speed,No,Local,Drain opener 300g,300,g,60.5,60.5,60.5,20.2,EGP per 100 g,Mass,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Drain cleaner,Clorox,No,HCPC (Clorox JV),Drain opener 1L,1000,ml,89.8,123.99,106.89,10.7,EGP per 100 ml,Mass,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Drain cleaner,Carrefour Expert,No,Carrefour private label,Drain gel 1L,1000,ml,174.99,174.99,174.99,17.5,EGP per 100 ml,Private label,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Sponges & scourers,Vileda,No,Freudenberg (import),Tiptop 3pc,3,pc,134.99,145.99,140.49,46.8,EGP per piece,Premium,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Sponges & scourers,Vileda,No,Freudenberg (import),Steel spiral 3pc,3,pc,128.5,146.5,137.5,45.8,EGP per piece,Premium,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Sponges & scourers,Spontex,No,Import,Steel spiral 3pc,3,pc,55.6,91.99,73.8,24.6,EGP per piece,Mid,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Sponges & scourers,Easy Use,No,Local,Scouring sponge 3pc,3,pc,58.99,58.99,58.99,19.7,EGP per piece,Value,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Sponges & scourers,Waritex,No,Local,Steel scourer 3pc,3,pc,49.99,49.99,49.99,16.7,EGP per piece,Value,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Sponges & scourers,Bianca,No,Local,Steel wire jumbo 2pc,2,pc,18.99,18.99,18.99,9.5,EGP per piece,Value,Carrefour Egypt,Retailer snapshot 2025-26
+Home care,Dish liquid family size,Mr. Bubbles,Yes,Pyramids,Dishwashing liquid 4kg lemon,4000,g,134.79,144.88,139.83,3.5,EGP per 100 g,Value,noon Egypt,Live check 6 Dec 2026 (noon)
+Home care,Sponges & scourers,Wipex,Yes,Pyramids,Heavy duty scrub sponge 1pc,1,pc,20,26,23.0,23.0,EGP per piece,Value,noon Egypt,Live check 6 Dec 2026 (noon)
+Cosmetics,Shaving foam,Lord,No,Lord (Egypt),Shaving cream foam,200,ml,164.99,164.99,164.99,82.5,EGP per 100 ml,Mass,Carrefour Egypt,Live check 3 Dec 2026
+Cosmetics,Liquid hand soap,Trio Pro,Yes,Pyramids,Hand soap Royal Oud,500,ml,68.99,68.99,68.99,13.8,EGP per 100 ml,Mass,Carrefour Egypt,Live check 3 Dec 2026

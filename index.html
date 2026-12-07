@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MPG Competition Dashboard</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--color-bg:#f0f5fa;--color-panel:#ffffff;--color-fg:#0f2233;--color-fg-muted:#5a6d80;--color-border-line:#d8e2ec;--color-ok:#006300;--color-warn:#734500;--color-bad:#8e2626;
+--chart-0:#1d4e89;--chart-1:#2a78d6;--chart-2:#1b9aaa;--chart-3:#62b6e6;--chart-4:#7fd1ae;--chart-5:#7a4fb8;--chart-6:#7a8b99;--chart-7:#d9c8a0;
+--cds-chart-muted:#b6c3d0;--cds-chart-status-critical:#c0392b;--cds-chart-reference:#5a6d80;
+--font-anthropic-sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--font-anthropic-serif:"Source Serif 4",Georgia,serif;
+--cds-font-size-caption:12px;--cds-font-size-body:15px;--cds-font-size-heading:20px;--cds-font-size-title:32px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:22px;--cds-gap-xl:36px;--cds-pad-lg:20px;--cds-radius:10px;--cds-dur-slow:.35s;--cds-ease-out:cubic-bezier(.2,.8,.2,1)}
+@media (prefers-color-scheme:dark){:root{
+--color-bg:#0b1219;--color-panel:#15202b;--color-fg:#f0efec;--color-fg-muted:#9aa3ab;--color-border-line:#26323d;--color-ok:#3fbf5f;--color-warn:#e0a020;--color-bad:#ec7e7e;
+--chart-0:#608fcc;--chart-1:#2f7fe8;--chart-2:#49b2c2;--chart-3:#81cffe;--chart-4:#9deac8;--chart-5:#a58be8;--chart-6:#93a3b1;--chart-7:#edddb6;
+--cds-chart-muted:#41505d;--cds-chart-status-critical:#ec7e7e;--cds-chart-reference:#9aa3ab}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font:16px/1.55 var(--font-anthropic-sans);-webkit-font-smoothing:antialiased}
+#dash-root{max-width:1280px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,14px,env(safe-area-inset-left,0px)) 48px max(4vw,14px,env(safe-area-inset-right,0px))}
+.dash-skeleton{position:relative;color:transparent!important}
+.dash-skeleton>*{visibility:hidden}
+.dash-skeleton::after{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--color-fg) 6%,transparent),color-mix(in srgb,var(--color-fg) 11%,transparent),color-mix(in srgb,var(--color-fg) 6%,transparent));min-height:1em}
+.site-foot{max-width:1280px;margin:0 auto;padding:0 max(4vw,14px) 40px;font-size:12px;color:var(--color-fg-muted)}
+</style>
+<script src="runtime.js"></script>
+</head>
+<body>
+<div id="dash-root" lang="en">
+<style>
+.mx{font-family:var(--font-anthropic-sans);color:var(--color-fg);font-size:16px;--mx-muted-pack:color-mix(in srgb,var(--color-fg-muted) 70%,var(--color-bg));--cos:color-mix(in srgb,var(--c0) 78%,#000);--home:color-mix(in srgb,var(--c2) 62%,#000);--div:var(--cos)}
+.mx *{box-sizing:border-box;min-width:0}
+.mx .sprite{position:absolute;width:0;height:0;overflow:hidden}
+.mx svg.pk{display:block;flex:none;overflow:visible}
+.mx button{font:inherit;cursor:pointer}
+.mx button:focus-visible,.mx .choice:focus-visible{outline:3px solid var(--mx-own);outline-offset:3px}
+/* home */
+.mx .home-top{padding:clamp(8px,2vw,20px) 0 clamp(20px,3vw,32px)}
+.mx .eyebrow{font-size:14px;color:var(--color-fg-muted);margin:0 0 10px}
+.mx .home-top h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.02em;margin:0 0 12px}
+.mx .home-top p.lede{font-size:clamp(17px,1.8vw,20px);color:var(--color-fg-muted);margin:0;max-width:56ch;line-height:1.45}
+.mx .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(14px,2vw,24px)}
+.mx .choice{position:relative;display:grid;gap:18px;align-content:start;color:#fff;border-radius:22px;padding:clamp(22px,3vw,36px);cursor:pointer;min-height:420px;overflow:hidden}
+.mx .choice.cos{background:var(--cos)}
+.mx .choice.home{background:var(--home)}
+.mx .choice .tag{font-size:14px;opacity:.8}
+.mx .choice h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(36px,4.4vw,54px);line-height:1;letter-spacing:-.02em;margin:0}
+.mx .choice .brands{font-size:15px;line-height:1.5;opacity:.88;margin:0}
+.mx .cshelf{display:flex;align-items:flex-end;gap:clamp(6px,1.4vw,16px);border-bottom:6px solid rgba(255,255,255,.35);padding:6px 2px 0;overflow:hidden}
+.mx .cshelf svg.pk{width:clamp(32px,4vw,48px);height:clamp(48px,6vw,72px);color:rgba(255,255,255,.92)}
+.mx .cstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mx .cstats b{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mx .cstats span{font-size:13px;opacity:.82;line-height:1.3;display:block;margin-top:6px}
+.mx .cgo{justify-self:start;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#111;border:0;border-radius:99px;padding:14px 24px;font-size:17px;font-weight:var(--cds-font-weight-medium);min-height:52px}
+.mx .cgo svg{width:20px;height:20px}
+@media (prefers-reduced-motion:no-preference){.mx .choice{transition:transform var(--cds-dur-slow) var(--cds-ease-out),box-shadow var(--cds-dur-slow) var(--cds-ease-out)}.mx .choice:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.18)}}
+.mx .inside{margin-top:clamp(24px,3vw,36px)}
+.mx .inside h3{font-size:15px;color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);margin:0 0 10px}
+.mx .inside ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.mx .inside li{display:flex;gap:10px;align-items:center;font-size:15px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:12px;padding:12px 14px}
+.mx .inside li svg{width:22px;height:22px;flex:none;color:var(--mx-own)}
+.mx .foot{font-size:13px;color:var(--color-fg-muted);margin:24px 0 0;line-height:1.5}
+/* division view */
+.mx .dv.cos{--div:var(--cos)}
+.mx .dv.home{--div:var(--home)}
+.mx .dhead{background:var(--div);color:#fff;border-radius:22px;padding:clamp(20px,3vw,36px);margin-bottom:14px}
+.mx .back{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:99px;padding:10px 18px;font-size:15px;min-height:44px}
+.mx .back:hover{background:rgba(255,255,255,.26)}
+.mx .back svg{width:18px;height:18px}
+.mx .dtop{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:clamp(18px,2.6vw,28px)}
+.mx .dhead h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.02em;margin:0 0 8px}
+.mx .dhead .sub2{font-size:16px;opacity:.85;margin:0;max-width:60ch}
+.mx .dhead .cshelf{margin-top:20px}
+.mx .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-top:22px}
+.mx .kp>div{background:rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
+.mx .kp .big{font-family:var(--font-anthropic-serif);font-size:clamp(34px,4vw,48px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mx .kp .lbl{font-size:14px;opacity:.85;line-height:1.35;margin-top:8px}
+.mx .tabs{position:sticky;top:0;z-index:5;background:var(--color-bg);padding:10px 0;margin-bottom:clamp(20px,3vw,30px);border-bottom:1px solid var(--color-border-line);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.mx .tabs::-webkit-scrollbar{display:none}
+.mx .tabs button{flex:none;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;min-height:46px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);border-radius:12px;font-size:15px;white-space:nowrap}
+.mx .tabs button svg{width:20px;height:20px;color:var(--div)}
+.mx .tabs button:hover{border-color:var(--div)}
+.mx .tabs button[aria-current=true]{background:var(--div);border-color:var(--div);color:#fff}
+.mx .tabs button[aria-current=true] svg{color:#fff}
+.mx .tabs .homebtn{background:transparent}
+.mx .pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:clamp(28px,4vw,44px);padding-top:18px;border-top:1px solid var(--color-border-line)}
+.mx .pager button{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:12px 22px;min-height:48px;font-size:16px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg)}
+.mx .pager button.next{background:var(--div);border-color:var(--div);color:#fff;margin-left:auto}
+/* type */
+.mx h2.t{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(26px,2.8vw,34px);line-height:1.12;letter-spacing:-.01em;margin:0 0 6px}
+.mx h3{font-size:18px;font-weight:var(--cds-font-weight-medium);margin:0;line-height:1.3}
+.mx .sub{color:var(--color-fg-muted);font-size:16px;margin:0 0 var(--cds-gap-lg);max-width:68ch;line-height:1.5}
+.mx .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:16px;padding:clamp(16px,2vw,24px);min-width:0}
+.mx .wide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--cds-gap-lg);align-items:start}
+@media(max-width:900px){.mx .wide{grid-template-columns:minmax(0,1fr)}}
+.mx .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--cds-gap-lg);align-items:start}
+.mx .key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--color-fg-muted);margin:0 0 14px}
+.mx .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.mx .err{color:var(--color-bad);font-size:15px}
+.mx .note{font-size:13px;color:var(--color-fg-muted);margin:14px 0 0;line-height:1.45}
+.mx .gap-top{margin-top:clamp(32px,4vw,48px)}
+/* rivals */
+.mx .rivals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:var(--cds-gap-md);min-height:240px}
+.mx .rv{display:grid;gap:12px;align-content:start;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:16px;padding:18px}
+.mx .rv.hi{border-color:color-mix(in srgb,var(--color-bad) 45%,var(--color-border-line))}
+.mx .rv .top{display:flex;gap:14px;align-items:center}
+.mx .rv .top svg.pk{width:40px;height:60px;color:var(--mx-muted-pack)}
+.mx .rv .nm{font-size:19px;font-weight:var(--cds-font-weight-medium);line-height:1.2}
+.mx .rv .org{font-size:13px;color:var(--color-fg-muted);margin-top:3px}
+.mx .rv .stat{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mx .rv .stat b{font-family:var(--font-anthropic-serif);font-weight:400;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.mx .rv .stat span{font-size:13px;color:var(--color-fg-muted)}
+.mx .rv .row{font-size:15px;line-height:1.45}
+.mx .rv .row i{font-style:normal;display:block;font-size:12px;color:var(--color-fg-muted);margin-bottom:2px}
+.mx .chips{display:flex;flex-wrap:wrap;gap:6px}
+.mx .chip{font-size:13px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--color-fg) 7%,transparent);color:var(--color-fg-muted);white-space:nowrap}
+.mx .chip.own{background:color-mix(in srgb,var(--mx-own) 14%,transparent);color:var(--mx-own);font-weight:var(--cds-font-weight-medium)}
+.mx .chip.hi{background:color-mix(in srgb,var(--color-bad) 14%,transparent);color:var(--color-bad)}
+.mx .chip.op{background:color-mix(in srgb,var(--color-ok) 14%,transparent);color:var(--color-ok)}
+.mx .chip.wt{background:color-mix(in srgb,var(--color-warn) 16%,transparent);color:var(--color-warn)}
+/* diverging */
+.mx .div{display:grid;gap:6px;min-height:200px}
+.mx .drow{display:grid;grid-template-columns:minmax(150px,34%) minmax(0,1fr);gap:12px;align-items:center;font-size:15px;min-height:38px}
+.mx .drow .nm{display:flex;align-items:center;gap:10px;white-space:nowrap;overflow:hidden}
+.mx .drow .nm span{overflow:hidden;text-overflow:ellipsis}
+.mx .drow svg.pk{width:20px;height:30px;color:var(--mx-muted-pack)}
+.mx .dtrack{position:relative;height:28px}
+.mx .dbar{position:absolute;top:4px;bottom:4px;border-radius:4px}
+.mx .dbar.cheap{background:var(--mx-own)}
+.mx .dbar.dear{background:var(--cds-chart-status-critical)}
+.mx .dval{position:absolute;top:4px;font-size:15px;font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mx .dmid{position:absolute;top:-6px;bottom:-6px;border-left:2px solid var(--color-fg)}
+.mx .daxis{display:grid;grid-template-columns:minmax(150px,34%) minmax(0,1fr);gap:12px;font-size:13px;color:var(--color-fg-muted);margin-top:8px}
+.mx .daxis div{position:relative;height:18px}
+.mx .daxis span{position:absolute;white-space:nowrap}
+.mx .prio{display:grid;gap:16px;min-height:160px}
+.mx .prio>div{padding-bottom:14px;border-bottom:1px solid var(--color-border-line)}
+.mx .prio>div:last-child{border-bottom:0}
+.mx .prio h3{margin-top:8px;font-size:17px}
+/* tiles */
+.mx .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:var(--cds-gap-md);min-height:160px}
+.mx .tile{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:16px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-content:start}
+.mx .tile svg.pk{grid-row:span 4;width:46px;height:70px;color:var(--div);align-self:center}
+.mx .tile .bn{font-weight:var(--cds-font-weight-medium);font-size:18px}
+.mx .tile .ix{font-family:var(--font-anthropic-serif);font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+.mx .tile .ix.dear{color:var(--color-bad)}
+.mx .tile .ixl{font-size:13px;color:var(--color-fg-muted)}
+.mx .tile .soc{grid-column:1/-1;display:flex;justify-content:space-between;font-size:14px;border-top:1px solid var(--color-border-line);padding-top:10px;margin-top:10px;color:var(--color-fg-muted)}
+.mx .tile .soc b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.mx .tile .soc b.none{color:var(--color-bad)}
+/* head to head */
+.mx .h2h{display:grid;gap:clamp(16px,2vw,24px);min-height:240px}
+.mx .mu{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:18px;overflow:hidden}
+.mx .mu-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--color-border-line)}
+.mx .mu-head .aisle{font-size:13px;color:var(--color-fg-muted)}
+.mx .verdict{font-size:14px;font-weight:var(--cds-font-weight-medium);padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--div) 14%,transparent);color:var(--div)}
+.mx .mu-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch}
+.mx .side{padding:18px;display:grid;gap:10px;align-content:start}
+.mx .side.us{background:color-mix(in srgb,var(--div) 6%,transparent)}
+.mx .vs{display:grid;place-items:center;padding:0 4px;font-family:var(--font-anthropic-serif);font-size:22px;color:var(--color-fg-muted)}
+.mx .ph{height:170px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid var(--color-border-line)}
+.mx .ph img{max-width:90%;max-height:150px;object-fit:contain;display:block}
+.mx .ph svg.pk{width:70px;height:105px;color:var(--mx-muted-pack)}
+.mx .side.us .ph svg.pk{color:var(--div)}
+.mx .who2{font-size:12px;color:var(--color-fg-muted)}
+.mx .pn{font-size:17px;font-weight:var(--cds-font-weight-medium);line-height:1.25}
+.mx .pp{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mx .pp b{font-family:var(--font-anthropic-serif);font-weight:400;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.mx .pp span{font-size:13px;color:var(--color-fg-muted)}
+.mx .pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:1px solid var(--color-border-line)}
+.mx .pc>div{padding:14px 18px}
+.mx .pc>div+div{border-left:1px solid var(--color-border-line)}
+.mx .pc h4{margin:0 0 8px;font-size:14px;font-weight:var(--cds-font-weight-medium)}
+.mx .pc .pros h4{color:var(--color-ok)}
+.mx .pc .cons h4{color:var(--color-bad)}
+.mx .pc ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5}
+.mx .pc li{margin-bottom:4px}
+@media(max-width:600px){.mx .mu-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mx .vs{display:none}.mx .ph{height:130px}.mx .ph img{max-height:115px}.mx .pc>div+div{border-left:0;border-top:1px solid var(--color-border-line)}}
+/* photos */
+.mx .phs{display:flex;align-items:flex-end;gap:clamp(6px,1.2vw,12px);overflow-x:auto;padding:4px 2px 10px;border-bottom:6px solid rgba(255,255,255,.35);scrollbar-width:none;min-height:96px}
+.mx .phs::-webkit-scrollbar{display:none}
+.mx .pt{flex:none;display:grid;justify-items:center;gap:5px}
+.mx .pt span{width:clamp(56px,6vw,72px);height:clamp(72px,7.6vw,92px);background:#fff;border-radius:10px;display:grid;place-items:center;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.mx .pt img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.mx .pt small{font-size:12px;color:#fff;opacity:.9;white-space:nowrap}
+.mx .phs svg.pk{width:40px;height:60px;color:rgba(255,255,255,.92)}
+.mx .thumb{flex:none;width:34px;height:34px;border-radius:7px;background:#fff;border:1px solid var(--color-border-line);display:grid;place-items:center;overflow:hidden}
+.mx .thumb img{max-width:30px;max-height:30px;object-fit:contain;display:block}
+.mx .rvph{flex:none;width:64px;height:76px;border-radius:10px;background:#fff;border:1px solid var(--color-border-line);display:grid;place-items:center;overflow:hidden}
+.mx .rvph img{max-width:58px;max-height:70px;object-fit:contain}
+.mx .tph{grid-row:span 4;width:64px;height:84px;border-radius:10px;background:#fff;border:1px solid var(--color-border-line);display:grid;place-items:center;overflow:hidden;align-self:center}
+.mx .tph img{max-width:58px;max-height:78px;object-fit:contain}
+/* playbook */
+.mx .pbk{display:grid;gap:clamp(16px,2vw,24px);min-height:240px}
+.mx .pb{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:18px;overflow:hidden}
+.mx .pb-head{display:flex;gap:16px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--color-border-line)}
+.mx .pb-head h3{font-size:20px}
+.mx .pb-head .pos{font-size:15px;color:var(--color-fg-muted);margin:4px 0 0;line-height:1.45}
+.mx .pb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0}
+.mx .pb-grid>div{padding:14px 20px;border-bottom:1px solid var(--color-border-line)}
+.mx .pb-grid i{font-style:normal;display:block;font-size:12px;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);margin-bottom:6px;text-transform:none}
+.mx .pb-grid p{margin:0;font-size:15px;line-height:1.5}
+.mx .pb-grid ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
+.mx .pb-verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.mx .pb-verdict>div{padding:14px 20px}
+.mx .pb-verdict .w{background:color-mix(in srgb,var(--color-ok) 8%,transparent)}
+.mx .pb-verdict .g{background:color-mix(in srgb,var(--color-warn) 9%,transparent)}
+.mx .pb-verdict .m{background:color-mix(in srgb,var(--div) 12%,transparent)}
+.mx .pb-verdict h4{margin:0 0 6px;font-size:13px}
+.mx .pb-verdict .w h4{color:var(--color-ok)}
+.mx .pb-verdict .g h4{color:var(--color-warn)}
+.mx .pb-verdict .m h4{color:var(--div)}
+.mx .pb-verdict p{margin:0;font-size:15px;line-height:1.5}
+.mx .pb-src{padding:10px 20px;font-size:12px;color:var(--color-fg-muted);border-top:1px solid var(--color-border-line);display:flex;flex-wrap:wrap;gap:4px 12px}
+.mx .pb-src a{color:var(--color-fg-muted)}
+/* picker */
+.mx .picker{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:var(--cds-gap-md);scrollbar-width:thin}
+.mx .picker button{flex:none;display:grid;justify-items:center;gap:6px;width:116px;padding:12px 8px 10px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);border-radius:14px;font-size:13px;line-height:1.25;text-align:center}
+.mx .picker button svg.pk{width:28px;height:42px;color:var(--mx-muted-pack)}
+.mx .picker button[aria-pressed=true]{border-color:var(--div);box-shadow:inset 0 0 0 2px var(--div)}
+.mx .picker button[aria-pressed=true] svg.pk{color:var(--div)}
+.mx .picker .ixs{font-size:12px;color:var(--color-fg-muted)}
+/* lollipops */
+.mx .rows{display:grid;gap:6px;min-height:160px}
+.mx .lrow{display:grid;grid-template-columns:minmax(140px,32%) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px;min-height:36px}
+.mx .lrow .nm{display:flex;align-items:center;gap:9px;white-space:nowrap;overflow:hidden}
+.mx .lrow .nm span{overflow:hidden;text-overflow:ellipsis}
+.mx .lrow .nm small{color:var(--color-fg-muted);font-size:13px}
+.mx .lrow svg.pk{width:18px;height:27px;color:var(--mx-muted-pack)}
+.mx .ltrack{position:relative;height:22px}
+.mx .lstem{position:absolute;left:0;top:10px;height:3px;background:var(--cds-chart-muted);border-radius:3px}
+.mx .lhead{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--cds-chart-muted);border:2px solid var(--color-panel)}
+.mx .own .lstem{background:var(--mx-own)}
+.mx .own .lhead{background:var(--mx-own);width:18px;height:18px;top:2px;margin-left:-9px}
+.mx .own .nm{color:var(--mx-own);font-weight:var(--cds-font-weight-medium)}
+.mx .own svg.pk{color:var(--mx-own)}
+.mx .val{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.mx .val b{font-size:16px}
+.mx .val .lbl{color:var(--color-fg-muted);font-size:13px}
+/* activity, insights, market */
+.mx .act{display:grid;gap:var(--cds-gap-md);grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));min-height:160px}
+.mx .who{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.mx .ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--div) 14%,transparent);color:var(--div)}
+.mx .ico svg{width:26px;height:26px}
+.mx .who .lbl{font-size:13px;color:var(--color-fg-muted);line-height:1.3}
+.mx .act p,.mx .ins p{margin:8px 0 0;font-size:15px;line-height:1.5}
+.mx .act a{color:var(--color-fg-muted);font-size:13px;overflow-wrap:anywhere;display:inline-block;margin-top:8px}
+.mx .ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:var(--cds-gap-md);min-height:160px}
+.mx .ins h3{margin-top:10px}
+.mx .mkt{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;min-height:120px}
+.mx .mkt>div{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px;padding:16px 18px}
+.mx .mkt .mv{font-family:var(--font-anthropic-serif);font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.mx .mkt .mm{font-size:15px;font-weight:var(--cds-font-weight-medium);margin-top:6px}
+.mx .mkt .mn{font-size:13px;color:var(--color-fg-muted);margin-top:4px;line-height:1.4}
+/* tables */
+.mx details{margin-top:var(--cds-gap-lg);border:1px solid var(--color-border-line);border-radius:16px;background:var(--color-panel)}
+.mx summary{cursor:pointer;padding:14px 18px;font-size:15px;font-weight:var(--cds-font-weight-medium)}
+.mx details .scroll{overflow-x:auto;padding:0 12px 12px}
+.mx table{border-collapse:collapse;width:100%;font-size:14px}
+.mx th,.mx td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.mx th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);white-space:nowrap;font-size:13px}
+.mx td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mx td.own-t{color:var(--mx-own);font-weight:var(--cds-font-weight-medium)}
+@media(max-width:600px){.mx .choice{min-height:0}.mx .drow,.mx .daxis{grid-template-columns:minmax(110px,40%) minmax(0,1fr)}.mx .lrow{grid-template-columns:minmax(100px,38%) minmax(0,1fr) auto}.mx .lrow .nm small{display:none}.mx .val .lbl{display:none}.mx .tabs button span{display:none}.mx .tabs button[aria-current=true] span{display:inline}}
+@media print{.mx .tabs{position:static}.mx .pager{display:none}}
+</style>
+
+<div class="mx" id="mx">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="pk-rollon" viewBox="0 0 48 72"><rect x="15" y="3" width="18" height="22" rx="7" fill="currentColor"/><rect x="15" y="3" width="18" height="22" rx="7" fill="#000" fill-opacity=".25"/><path d="M11 31q0-9 13-9t13 9v33q0 5-5 5H16q-5 0-5-5z" fill="currentColor"/><path d="M29 24q8 2 8 7v33q0 5-5 5h-3z" fill="#000" fill-opacity=".14"/><rect x="11" y="40" width="26" height="15" fill="#fff" fill-opacity=".6"/><rect x="15" y="29" width="3.5" height="35" rx="1.75" fill="#fff" fill-opacity=".45"/></symbol>
+      <symbol id="pk-tube" viewBox="0 0 48 72"><rect x="9" y="2" width="30" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="2" width="30" height="6" rx="1.5" fill="#000" fill-opacity=".3"/><path d="M9 8h30l-4 47H13z" fill="currentColor"/><path d="M30 8h9l-4 47h-6z" fill="#000" fill-opacity=".14"/><path d="M11.6 22h24.8l-1 15H12.8z" fill="#fff" fill-opacity=".6"/><rect x="13" y="10" width="3" height="42" rx="1.5" fill="#fff" fill-opacity=".4"/><rect x="16" y="55" width="16" height="14" rx="3" fill="currentColor"/><rect x="16" y="55" width="16" height="14" rx="3" fill="#000" fill-opacity=".3"/></symbol>
+      <symbol id="pk-jar" viewBox="0 0 48 72"><rect x="6" y="22" width="36" height="12" rx="3" fill="currentColor"/><rect x="6" y="22" width="36" height="12" rx="3" fill="#000" fill-opacity=".3"/><rect x="8" y="33" width="32" height="36" rx="7" fill="currentColor"/><path d="M32 33h1q7 0 7 7v22q0 7-7 7h-1z" fill="#000" fill-opacity=".14"/><rect x="8" y="42" width="32" height="15" fill="#fff" fill-opacity=".6"/><rect x="12" y="36" width="3" height="30" rx="1.5" fill="#fff" fill-opacity=".4"/></symbol>
+      <symbol id="pk-pump" viewBox="0 0 48 72"><path d="M21 4h17v5h-10v9h-7z" fill="currentColor"/><path d="M21 4h17v5h-10v9h-7z" fill="#000" fill-opacity=".3"/><rect x="18" y="17" width="12" height="8" rx="1.5" fill="currentColor"/><rect x="18" y="17" width="12" height="8" rx="1.5" fill="#000" fill-opacity=".3"/><rect x="10" y="24" width="28" height="45" rx="9" fill="currentColor"/><path d="M30 24q8 0 8 9v27q0 9-8 9z" fill="#000" fill-opacity=".14"/><rect x="10" y="38" width="28" height="17" fill="#fff" fill-opacity=".6"/><rect x="14" y="28" width="3.5" height="37" rx="1.75" fill="#fff" fill-opacity=".4"/></symbol>
+      <symbol id="pk-aerosol" viewBox="0 0 48 72"><rect x="13" y="3" width="22" height="15" rx="5" fill="currentColor"/><rect x="13" y="3" width="22" height="15" rx="5" fill="#000" fill-opacity=".25"/><path d="M12 23q0-5 12-5t12 5v43q0 3-3 3H15q-3 0-3-3z" fill="currentColor"/><path d="M29 18q7 1 7 5v43q0 3-3 3h-4z" fill="#000" fill-opacity=".14"/><rect x="12" y="34" width="24" height="19" fill="#fff" fill-opacity=".6"/><rect x="15" y="22" width="3" height="44" rx="1.5" fill="#fff" fill-opacity=".4"/></symbol>
+      <symbol id="pk-dish" viewBox="0 0 48 72"><rect x="19" y="2" width="10" height="9" rx="2" fill="currentColor"/><rect x="19" y="2" width="10" height="9" rx="2" fill="#000" fill-opacity=".3"/><path d="M18 11h12l7 11v42q0 5-5 5H16q-5 0-5-5V22z" fill="currentColor"/><path d="M30 11l7 11v42q0 5-5 5h-3V13z" fill="#000" fill-opacity=".14"/><rect x="11" y="34" width="26" height="17" fill="#fff" fill-opacity=".6"/><rect x="14" y="24" width="3" height="40" rx="1.5" fill="#fff" fill-opacity=".4"/></symbol>
+      <symbol id="pk-jerry" viewBox="0 0 48 72"><path d="M9 24v-9q0-5 5-5h15q5 0 5 5v9h-6v-8H15v8z" fill="currentColor"/><path d="M9 24v-9q0-5 5-5h15q5 0 5 5v9h-6v-8H15v8z" fill="#000" fill-opacity=".2"/><rect x="35" y="11" width="8" height="10" rx="2" fill="currentColor"/><rect x="35" y="11" width="8" height="10" rx="2" fill="#000" fill-opacity=".3"/><rect x="4" y="21" width="40" height="48" rx="6" fill="currentColor"/><path d="M36 21h2q6 0 6 6v36q0 6-6 6h-2z" fill="#000" fill-opacity=".14"/><rect x="4" y="36" width="40" height="18" fill="#fff" fill-opacity=".6"/><rect x="8" y="25" width="3.5" height="40" rx="1.75" fill="#fff" fill-opacity=".4"/></symbol>
+      <symbol id="pk-trigger" viewBox="0 0 48 72"><path d="M10 3h24l7 10H27v8H17v-8h-7z" fill="currentColor"/><path d="M10 3h24l7 10H27v8H17v-8h-7z" fill="#000" fill-opacity=".28"/><path d="M15 13l-5 11h4l5-9z" fill="currentColor"/><rect x="12" y="23" width="24" height="46" rx="6" fill="currentColor"/><path d="M29 23h1q6 0 6 6v34q0 6-6 6h-1z" fill="#000" fill-opacity=".14"/><rect x="12" y="37" width="24" height="17" fill="#fff" fill-opacity=".6"/><rect x="15" y="27" width="3" height="38" rx="1.5" fill="#fff" fill-opacity=".4"/></symbol>
+      <symbol id="pk-shoe" viewBox="0 0 48 72"><rect x="13" y="5" width="22" height="13" rx="5" fill="currentColor"/><rect x="13" y="5" width="22" height="13" rx="5" fill="#000" fill-opacity=".55"/><rect x="17" y="16" width="14" height="7" fill="currentColor"/><rect x="17" y="16" width="14" height="7" fill="#000" fill-opacity=".3"/><rect x="12" y="22" width="24" height="47" rx="5" fill="currentColor"/><path d="M29 22h2q5 0 5 5v37q0 5-5 5h-2z" fill="#000" fill-opacity=".14"/><rect x="12" y="36" width="24" height="17" fill="#fff" fill-opacity=".6"/><rect x="15" y="26" width="3" height="39" rx="1.5" fill="#fff" fill-opacity=".4"/></symbol>
+      <symbol id="pk-sponge" viewBox="0 0 48 72"><rect x="4" y="34" width="40" height="11" rx="3" fill="currentColor"/><rect x="4" y="34" width="40" height="11" rx="3" fill="#000" fill-opacity=".4"/><rect x="4" y="43" width="40" height="26" rx="5" fill="currentColor"/><path d="M36 43h3q5 0 5 5v16q0 5-5 5h-3z" fill="#000" fill-opacity=".14"/><g fill="#fff" fill-opacity=".45"><circle cx="12" cy="52" r="2.2"/><circle cx="22" cy="58" r="2.6"/><circle cx="31" cy="51" r="2"/><circle cx="16" cy="62" r="1.8"/><circle cx="34" cy="61" r="2.3"/></g></symbol>
+      <symbol id="ic-board" viewBox="0 0 48 48"><rect x="4" y="6" width="40" height="24" rx="3" fill="currentColor"/><rect x="9" y="12" width="20" height="3" rx="1.5" fill="#fff" fill-opacity=".8"/><rect x="9" y="19" width="28" height="3" rx="1.5" fill="#fff" fill-opacity=".55"/><rect x="12" y="30" width="4" height="15" fill="currentColor"/><rect x="32" y="30" width="4" height="15" fill="currentColor"/></symbol>
+      <symbol id="ic-factory" viewBox="0 0 48 48"><path d="M4 44V22l11 7v-7l11 7v-7l11 7V8h7v36z" fill="currentColor"/><g fill="#fff" fill-opacity=".7"><rect x="9" y="34" width="5" height="5"/><rect x="20" y="34" width="5" height="5"/><rect x="31" y="34" width="5" height="5"/></g></symbol>
+      <symbol id="ic-tag" viewBox="0 0 48 48"><path d="M6 8h18l18 18-16 16L8 24z" fill="currentColor"/><circle cx="15" cy="17" r="3.5" fill="#fff"/></symbol>
+      <symbol id="ic-star" viewBox="0 0 48 48"><path d="M24 4l6 13 14 1.6-10.5 9.6 3 14L24 35l-12.5 7.2 3-14L4 18.6 18 17z" fill="currentColor"/></symbol>
+      <symbol id="ic-cart" viewBox="0 0 48 48"><path d="M4 8h7l5 22h22l5-16H14" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="19" cy="39" r="3.5" fill="currentColor"/><circle cx="35" cy="39" r="3.5" fill="currentColor"/></symbol>
+      <symbol id="ic-chart" viewBox="0 0 48 48"><rect x="6" y="26" width="8" height="16" rx="2" fill="currentColor"/><rect x="20" y="16" width="8" height="26" rx="2" fill="currentColor"/><rect x="34" y="6" width="8" height="36" rx="2" fill="currentColor"/></symbol>
+      <symbol id="ic-people" viewBox="0 0 48 48"><circle cx="17" cy="15" r="7" fill="currentColor"/><path d="M4 40q0-13 13-13t13 13z" fill="currentColor"/><circle cx="33" cy="17" r="6" fill="currentColor" fill-opacity=".6"/><path d="M27 29q3-1 6-1 11 0 11 12H32" fill="currentColor" fill-opacity=".6"/></symbol>
+      <symbol id="ic-chat" viewBox="0 0 48 48"><path d="M6 8h36v24H20l-9 8v-8H6z" fill="currentColor"/><g fill="#fff" fill-opacity=".8"><circle cx="16" cy="20" r="2.5"/><circle cx="24" cy="20" r="2.5"/><circle cx="32" cy="20" r="2.5"/></g></symbol>
+      <symbol id="ic-globe" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="4"/><ellipse cx="24" cy="24" rx="8" ry="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 18h34M7 30h34" stroke="currentColor" stroke-width="3"/></symbol>
+      <symbol id="ic-check" viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="9" fill="currentColor"/><path d="M14 25l7 7 13-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="ic-vs" viewBox="0 0 48 48"><rect x="4" y="10" width="17" height="30" rx="4" fill="currentColor"/><rect x="27" y="10" width="17" height="30" rx="4" fill="currentColor" fill-opacity=".55"/><path d="M24 4v40" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/></symbol>
+      <symbol id="ic-mega" viewBox="0 0 48 48"><path d="M6 20h8l20-11v30L14 28H6z" fill="currentColor"/><path d="M12 28l4 12h6l-4-12z" fill="currentColor" fill-opacity=".6"/><path d="M39 18q4 6 0 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+      <symbol id="ic-home" viewBox="0 0 48 48"><path d="M24 6L4 23h6v19h11V30h6v12h11V23h6z" fill="currentColor"/></symbol>
+      <symbol id="ic-next" viewBox="0 0 48 48"><path d="M10 21h21l-8-8 4-4 15 15-15 15-4-4 8-8H10z" fill="currentColor"/></symbol>
+      <symbol id="ic-prev" viewBox="0 0 48 48"><path d="M38 21H17l8-8-4-4L6 24l15 15 4-4-8-8h21z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- HOME -->
+  <div id="home">
+    <div class="home-top">
+      <p class="eyebrow">Misr Pyramids Group · competition watch · Egypt and the Gulf · December 2026</p>
+      <h1 id="title">Which side of the business?</h1>
+      <p class="lede">Pick a division to see its biggest competitors, shelf prices, social media, campaigns and what to do next.</p>
+    </div>
+    <div class="choices">
+      <article class="choice cos" data-open="Cosmetics" tabindex="0" aria-label="Open cosmetics">
+        <div class="tag">Pyramids Cosmetics · 7 brands</div>
+        <h2>Cosmetics</h2>
+        <p class="brands">Glysolid · Care &amp; More · Kamill · Man Zone · Shave Code · Trio Pro · Vebix</p>
+        <div class="phs" data-draw="shelf-c" data-source="photos" aria-label="Cosmetics products"></div>
+        <div class="cstats">
+          <div><b data-draw="hc-cheap" data-source="divsum" data-field="cheaper" data-where="division=Cosmetics">—</b><span>aisles where MPG is cheaper</span></div>
+          <div><b data-draw="hc-rivals" data-source="divsum" data-field="rivals" data-where="division=Cosmetics">—</b><span>big rivals tracked</span></div>
+          <div><b data-draw="hc-comp" data-source="divsum" data-field="comp_reach" data-where="division=Cosmetics">—</b><span>biggest rival page</span></div>
+        </div>
+        <button type="button" class="cgo" data-open="Cosmetics">Open cosmetics <svg aria-hidden="true"><use href="#ic-next"/></svg></button>
+      </article>
+      <article class="choice home" data-open="Home care" tabindex="0" aria-label="Open detergents and home care">
+        <div class="tag">Misr Detergents &amp; MP Trade · 5 brands</div>
+        <h2>Detergents &amp; home care</h2>
+        <p class="brands">Motion · Hui · Mr. Bubbles · Crown · Wipex</p>
+        <div class="phs" data-draw="shelf-h" data-source="photos" aria-label="Home-care products"></div>
+        <div class="cstats">
+          <div><b data-draw="hh-cheap" data-source="divsum" data-field="cheaper" data-where="division=Home care">—</b><span>aisles where MPG is cheaper</span></div>
+          <div><b data-draw="hh-rivals" data-source="divsum" data-field="rivals" data-where="division=Home care">—</b><span>big rivals tracked</span></div>
+          <div><b data-draw="hh-comp" data-source="divsum" data-field="comp_reach" data-where="division=Home care">—</b><span>biggest rival page</span></div>
+        </div>
+        <button type="button" class="cgo" data-open="Home care">Open detergents <svg aria-hidden="true"><use href="#ic-next"/></svg></button>
+      </article>
+    </div>
+    <div class="inside">
+      <h3>Inside each division</h3>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#ic-chart"/></svg>Summary and price position</li>
+        <li><svg aria-hidden="true"><use href="#ic-people"/></svg>Biggest competitors</li>
+        <li><svg aria-hidden="true"><use href="#ic-vs"/></svg>Head to head with product photos</li>
+        <li><svg aria-hidden="true"><use href="#ic-tag"/></svg>Shelf prices by aisle</li>
+        <li><svg aria-hidden="true"><use href="#ic-chat"/></svg>Social media</li>
+        <li><svg aria-hidden="true"><use href="#ic-board"/></svg>Competitor campaigns</li>
+        <li><svg aria-hidden="true"><use href="#ic-mega"/></svg>Competitors' marketing playbooks</li>
+        <li><svg aria-hidden="true"><use href="#ic-globe"/></svg>Gulf export prices</li>
+        <li><svg aria-hidden="true"><use href="#ic-factory"/></svg>Market backdrop</li>
+        <li><svg aria-hidden="true"><use href="#ic-check"/></svg>What to do, brand by brand</li>
+      </ul>
+    </div>
+    <p class="foot">Shelf prices from Carrefour Egypt, Amazon.eg, noon, Talabat and pharmacies (key items checked live on 3 and 6 Dec 2026). Social followers read from the public pages on 3 Dec 2026. Gulf prices are retailer snapshots.</p>
+  </div>
+
+  <!-- DIVISION VIEW -->
+  <div id="dv" class="dv cos" hidden>
+    <div class="dhead">
+      <div class="dtop">
+        <button type="button" class="back" data-home><svg aria-hidden="true"><use href="#ic-prev"/></svg>All divisions</button>
+        <button type="button" class="back" data-open="Home care" data-only="Cosmetics">Switch to detergents <svg aria-hidden="true"><use href="#ic-next"/></svg></button>
+        <button type="button" class="back" data-open="Cosmetics" data-only="Home care" hidden>Switch to cosmetics <svg aria-hidden="true"><use href="#ic-next"/></svg></button>
+      </div>
+      <h1><span data-only="Cosmetics">Cosmetics</span><span data-only="Home care" hidden>Detergents &amp; home care</span></h1>
+      <p class="sub2" data-only="Cosmetics">Glysolid · Care &amp; More · Kamill · Man Zone · Shave Code · Trio Pro · Vebix, against Eva, Unilever, Nivea, Hair Code, P&amp;G and more.</p>
+      <p class="sub2" data-only="Home care" hidden>Motion · Hui · Mr. Bubbles · Crown · Wipex, against Henkel, Oxi, Clorox, P&amp;G, SC Johnson and the store brands.</p>
+      <div class="phs" style="margin-top:20px" data-draw="shelf-c" data-source="photos" data-only="Cosmetics" aria-label="Cosmetics products"></div>
+      <div class="phs" style="margin-top:20px" data-draw="shelf-h" data-source="photos" data-only="Home care" hidden aria-label="Home-care products"></div>
+      <div class="kp">
+        <div id="kpi-cheap"><div class="big" data-draw="dk-cheap" data-source="divsum" data-field="cheaper">—</div><div class="lbl">aisles where MPG is cheaper than rivals' median</div></div>
+        <div id="kpi-rivals"><div class="big" data-draw="dk-rivals" data-source="divsum" data-field="rivals">—</div><div class="lbl">big competitors tracked</div></div>
+        <div id="kpi-comp"><div class="big" data-draw="dk-comp" data-source="divsum" data-field="comp_reach">—</div><div class="lbl">followers on the biggest Egyptian rival page</div></div>
+        <div id="kpi-own"><div class="big" data-draw="dk-own" data-source="divsum" data-field="own_reach">—</div><div class="lbl">followers on MPG's biggest page here</div></div>
+      </div>
+    </div>
+
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <button type="button" class="homebtn" data-home aria-label="Home"><svg aria-hidden="true"><use href="#ic-home"/></svg><span>Home</span></button>
+      <button type="button" data-sec="overview"><svg aria-hidden="true"><use href="#ic-chart"/></svg><span>Summary</span></button>
+      <button type="button" data-sec="rivals"><svg aria-hidden="true"><use href="#ic-people"/></svg><span>Competitors</span></button>
+      <button type="button" data-sec="h2h"><svg aria-hidden="true"><use href="#ic-vs"/></svg><span>Head to head</span></button>
+      <button type="button" data-sec="prices"><svg aria-hidden="true"><use href="#ic-tag"/></svg><span>Prices</span></button>
+      <button type="button" data-sec="social"><svg aria-hidden="true"><use href="#ic-chat"/></svg><span>Social media</span></button>
+      <button type="button" data-sec="design"><svg aria-hidden="true"><use href="#ic-board"/></svg><span>Campaigns</span></button>
+      <button type="button" data-sec="playbook"><svg aria-hidden="true"><use href="#ic-mega"/></svg><span>Marketing</span></button>
+      <button type="button" data-sec="gulf"><svg aria-hidden="true"><use href="#ic-globe"/></svg><span>Gulf export</span></button>
+      <button type="button" data-sec="market"><svg aria-hidden="true"><use href="#ic-factory"/></svg><span>Market</span></button>
+      <button type="button" data-sec="actions"><svg aria-hidden="true"><use href="#ic-check"/></svg><span>What to do</span></button>
+    </nav>
+
+    <section id="overview" data-pane="overview">
+      <div class="wide">
+        <div class="card" id="index-chart">
+          <h2 class="t">Where MPG sits on price</h2>
+          <p class="sub">MPG price per 100 ml/g as a share of rivals' median. Left of the line means MPG is cheaper.</p>
+          <div class="key"><span><i class="dot" style="background:var(--mx-own)"></i>MPG cheaper</span><span><i class="dot" style="background:var(--cds-chart-status-critical)"></i>MPG dearer</span></div>
+          <div class="div dash-skeleton" data-draw="index" data-source="index" role="img" aria-label="MPG price index by category, diverging around 100 percent"></div>
+        </div>
+        <div class="card" id="threats">
+          <h2 class="t">Top priorities</h2>
+          <p class="sub">The most urgent moves for this division.</p>
+          <div class="prio dash-skeleton" data-draw="toplist" data-source="insights"></div>
+        </div>
+      </div>
+      <div class="gap-top" id="scorecard">
+        <h2 class="t">MPG brand scorecard</h2>
+        <p class="sub">Each brand's price against rivals in its aisles, and its biggest social page.</p>
+        <div class="tiles dash-skeleton" data-draw="tiles" data-source="brands"></div>
+      </div>
+      <div class="pager"><button type="button" data-home><svg aria-hidden="true" width="18" height="18"><use href="#ic-home"/></svg>Home</button><button type="button" class="next" data-sec="rivals">Next: Competitors <svg aria-hidden="true" width="18" height="18"><use href="#ic-next"/></svg></button></div>
+    </section>
+
+    <section id="rivals" data-pane="rivals" hidden>
+      <h2 class="t">The biggest competitors</h2>
+      <p class="sub">Who MPG fights in this division, most dangerous first. Followers are each rival's largest Facebook page.</p>
+      <div class="rivals dash-skeleton" data-draw="rivals" data-source="rivals"></div>
+      <div class="pager"><button type="button" data-sec="overview"><svg aria-hidden="true" width="18" height="18"><use href="#ic-prev"/></svg>Summary</button><button type="button" class="next" data-sec="h2h">Next: Head to head <svg aria-hidden="true" width="18" height="18"><use href="#ic-next"/></svg></button></div>
+    </section>
+
+    <section id="h2h" data-pane="h2h" hidden>
+      <h2 class="t">Head to head: our product vs the closest rival</h2>
+      <p class="sub">Each MPG product beside the competitor product shoppers most often pick instead, with shelf prices and where MPG wins or loses.</p>
+      <div class="h2h dash-skeleton" data-draw="h2h" data-source="matchups"></div>
+      <p class="note">Product photos are noon.com Egypt listing images (6 Dec 2026); Amazon.eg could not be opened. A drawn pack shows where no listing was found (Hui degreaser, Crown polish). Prices are Egypt shelf prices; those marked noon were checked on noon.com on 6 Dec 2026.</p>
+      <div class="pager"><button type="button" data-sec="rivals"><svg aria-hidden="true" width="18" height="18"><use href="#ic-prev"/></svg>Competitors</button><button type="button" class="next" data-sec="prices">Next: Prices <svg aria-hidden="true" width="18" height="18"><use href="#ic-next"/></svg></button></div>
+    </section>
+
+    <section id="prices" data-pane="prices" hidden>
+      <h2 class="t">Shelf prices by aisle</h2>
+      <p class="sub">Tap an aisle. Price per 100 ml/g at the middle of the observed range; MPG brands in colour.</p>
+      <div class="picker" data-draw="catsel" data-source="index" aria-label="Choose an aisle"></div>
+      <div class="card" id="ladder-card">
+        <div class="rows dash-skeleton" data-draw="ladder" data-source="prices" role="img" aria-label="Price per 100 ml by brand"></div>
+        <p class="note">Ranges run from promo to regular price where both were seen. Live check on Carrefour Egypt and Amazon.eg, 3 Dec 2026; other rows are retailer snapshots from 2025-26.</p>
+      </div>
+      <details id="all-prices">
+        <summary>Show every product tracked (table)</summary>
+        <div class="scroll"><table data-source="prices" data-row-key="brand,sku">
+          <thead><tr><th data-field="category">Aisle</th><th data-field="brand">Brand</th><th data-field="sku">Product</th><th data-field="price_low">EGP low</th><th data-field="price_high">EGP high</th><th data-field="egp_per_100">Per 100</th><th data-field="tier">Tier</th><th data-field="owner">Owner</th><th data-field="checked">Checked</th></tr></thead>
+          <tbody data-draw="ptable"></tbody>
+        </table></div>
+      </details>
+      <div class="pager"><button type="button" data-sec="h2h"><svg aria-hidden="true" width="18" height="18"><use href="#ic-prev"/></svg>Head to head</button><button type="button" class="next" data-sec="social">Next: Social media <svg aria-hidden="true" width="18" height="18"><use href="#ic-next"/></svg></button></div>
+    </section>
+
+    <section id="social" data-pane="social" hidden>
+      <div class="grid2">
+        <div class="card" id="social-chart">
+          <h2 class="t">Who owns the audience</h2>
+          <p class="sub">Followers on a log scale: each step right is ten times more. * marks a regional or global page.</p>
+          <div class="rows dash-skeleton" data-draw="socialbars" data-source="social" role="img" aria-label="Social followers by brand, log scale"></div>
+        </div>
+        <div class="card" id="social-read">
+          <h2 class="t">MPG's own pages</h2>
+          <p class="sub" data-only="Cosmetics">Read on 3 Dec 2026. Trio has no TikTok; Shave Code's Instagram no longer exists; Glysolid's Facebook has been quiet since 2022.</p>
+          <p class="sub" data-only="Home care" hidden>Crown Shoe Care has a Facebook page (11.7K followers, last post Sept 2025) and Motion has Motion.Freshener (follower count hidden from logged-out visitors). Pages for Hui, Mr. Bubbles and Wipex were not found; look-alike pages were other businesses.</p>
+          <div class="rows dash-skeleton" data-draw="socialown" data-source="social"></div>
+        </div>
+      </div>
+      <div class="pager"><button type="button" data-sec="prices"><svg aria-hidden="true" width="18" height="18"><use href="#ic-prev"/></svg>Prices</button><button type="button" class="next" data-sec="design">Next: Campaigns <svg aria-hidden="true" width="18" height="18"><use href="#ic-next"/></svg></button></div>
+    </section>
+
+    <section id="design" data-pane="design" hidden>
+      <h2 class="t">What competitors did in 2025-26</h2>
+      <p class="sub">Launches, billboards, ambassadors, factories and price news. Dates marked n.v. could not be confirmed.</p>
+      <div class="act dash-skeleton" data-draw="activity" data-source="activity"></div>
+      <details id="packs">
+        <summary>Packs, claims and positioning by brand (table)</summary>
+        <div class="scroll"><table data-source="design" data-row-key="brand,category">
+          <thead><tr><th data-field="brand">Brand</th><th data-field="category">Category</th><th data-field="format">Format</th><th data-field="look">Look</th><th data-field="key_claims">Key claims</th><th data-field="positioning">Positioning</th></tr></thead>
+          <tbody data-draw="designtable"></tbody>
+        </table></div>
+      </details>
+      <div class="pager"><button type="button" data-sec="social"><svg aria-hidden="true" width="18" height="18"><use href="#ic-prev"/></svg>Social media</button><button type="button" class="next" data-sec="playbook">Next: Marketing <svg aria-hidden="true" width="18" height="18"><use href="#ic-next"/></svg></button></div>
+    </section>
+
+    <section id="playbook" data-pane="playbook" hidden>
+      <h2 class="t">How competitors market themselves</h2>
+      <p class="sub">Each rival's Egypt marketing playbook from 2024-26: who they target, what they say, where they spend, and the move MPG should make in response.</p>
+      <div class="card" id="spend-chart" style="margin-bottom:clamp(18px,2.4vw,28px)">
+        <h3 style="font-size:20px;margin-bottom:4px">Who spends the most on marketing</h3>
+        <p class="sub" style="margin-bottom:14px">Rough yearly marketing spend in Egypt, EGP millions. Each bar runs from a low to a high estimate: Egypt sales times the share of sales the company usually puts into marketing. No rival publishes these figures, so treat them as orders of magnitude.</p>
+        <div class="rows dash-skeleton" data-draw="spendchart" data-source="spend" role="img" aria-label="Estimated yearly marketing spend range per competitor"></div>
+        <details style="margin-top:14px"><summary>How each estimate was built</summary><div class="scroll"><table data-source="spend" data-row-key="rival"><thead><tr><th data-field="rival">Rival</th><th data-field="sales_low_egp_m">Sales low</th><th data-field="sales_high_egp_m">Sales high</th><th data-field="pct_low">% low</th><th data-field="pct_high">% high</th><th data-field="sales_basis">Sales basis</th><th data-field="pct_basis">Marketing % basis</th><th data-field="confidence">Confidence</th></tr></thead><tbody data-draw="spendtable"></tbody></table></div></details>
+      </div>
+      <div class="pbk dash-skeleton" data-draw="playbook" data-source="playbook"></div>
+      <p class="note">From trade press and retailer listings (INSITE OOH, Campaign ME, Daily News Egypt, Ads of the World and others); "not found" means no public evidence, not that nothing happened.</p>
+      <div class="pager"><button type="button" data-sec="design"><svg aria-hidden="true" width="18" height="18"><use href="#ic-prev"/></svg>Campaigns</button><button type="button" class="next" data-sec="gulf">Next: Gulf export <svg aria-hidden="true" width="18" height="18"><use href="#ic-next"/></svg></button></div>
+    </section>
+
+    <section id="gulf" data-pane="gulf" hidden>
+      <h2 class="t">Gulf shelf prices</h2>
+      <p class="sub">USD per 100 ml/g in KSA, the UAE and Kuwait, converted at pegged rates. From retailer search snapshots, not re-checked live.</p>
+      <div class="picker" data-draw="gulfsel" data-source="gulf" aria-label="Choose a Gulf category"></div>
+      <div class="card" id="gulf-card">
+        <div class="rows dash-skeleton" data-draw="gulfbars" data-source="gulf" role="img" aria-label="Gulf prices per 100 ml"></div>
+        <p class="note" data-only="Cosmetics">Trio and Vebix roll-ons were not found on Gulf shelves; Vebix deo cream is at Nahdi (KSA).</p>
+        <p class="note" data-only="Home care" hidden>No MPG home-care product was found on Gulf retailer sites. Dish liquid is freight-heavy; cleaners and shoe care have more price room.</p>
+      </div>
+      <div class="pager"><button type="button" data-sec="playbook"><svg aria-hidden="true" width="18" height="18"><use href="#ic-prev"/></svg>Marketing</button><button type="button" class="next" data-sec="market">Next: Market <svg aria-hidden="true" width="18" height="18"><use href="#ic-next"/></svg></button></div>
+    </section>
+
+    <section id="market-sec" data-pane="market" hidden>
+      <h2 class="t">Market backdrop</h2>
+      <p class="sub">All figures are for Egypt only: market size, inflation, currency and the shift to local brands.</p>
+      <div class="mkt dash-skeleton" data-draw="market" data-source="market" id="market"></div>
+      <div class="pager"><button type="button" data-sec="gulf"><svg aria-hidden="true" width="18" height="18"><use href="#ic-prev"/></svg>Gulf export</button><button type="button" class="next" data-sec="actions">Next: What to do <svg aria-hidden="true" width="18" height="18"><use href="#ic-next"/></svg></button></div>
+    </section>
+
+    <section id="actions" data-pane="actions" hidden>
+      <h2 class="t">What to do, brand by brand</h2>
+      <p class="sub">High priority first.</p>
+      <div class="ins dash-skeleton" data-draw="insights" data-source="insights"></div>
+      <div class="pager"><button type="button" data-sec="market"><svg aria-hidden="true" width="18" height="18"><use href="#ic-prev"/></svg>Market</button><button type="button" class="next" data-home>Back to home <svg aria-hidden="true" width="18" height="18"><use href="#ic-home"/></svg></button></div>
+    </section>
+  </div>
+</div>
+
+<script>
+{
+  window.mpgS = {div: null, sec: 'overview', cat: null, gcat: null};
+  const med = (a) => { const s = a.slice().sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  dash.calc('index', {
+    title: 'MPG price index by category',
+    description: 'For each category with both MPG and competitor SKUs: median MPG price per 100 ml/g divided by the competitor median, in %.',
+    inputs: ['prices'],
+    fn: (prices) => {
+      const by = {};
+      prices.forEach((r) => { const k = r.category; (by[k] = by[k] || {division: r.division, own: [], comp: []})[r.own === 'Yes' ? 'own' : 'comp'].push(parseFloat(r.egp_per_100)); });
+      const med = (a) => { const s = a.slice().sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+      return Object.keys(by).filter((k) => by[k].own.length && by[k].comp.length).map((k) => {
+        const o = med(by[k].own), c = med(by[k].comp);
+        return {category: k, division: by[k].division, own_per100: Math.round(o * 10) / 10, comp_median: Math.round(c * 10) / 10, index: Math.round(o / c * 100)};
+      });
+    }
+  });
+  dash.calc('brands', {
+    title: 'MPG brand scorecard',
+    description: 'Per MPG brand: average of (brand price per 100 ml/g / competitor median in that category) across its categories, and the largest follower count among social pages whose name contains the brand.',
+    inputs: ['prices', 'social'],
+    fn: (prices, social) => {
+      const med = (a) => { const s = a.slice().sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+      const comp = {};
+      prices.filter((r) => r.own === 'No').forEach((r) => { (comp[r.category] = comp[r.category] || []).push(parseFloat(r.egp_per_100)); });
+      const by = {};
+      prices.filter((r) => r.own === 'Yes').forEach((r) => {
+        const b = (by[r.brand] = by[r.brand] || {division: r.division, ratios: [], cats: new Set()});
+        b.cats.add(r.category);
+        if (comp[r.category]) b.ratios.push(parseFloat(r.egp_per_100) / med(comp[r.category]));
+      });
+      return Object.keys(by).map((brand) => {
+        const b = by[brand];
+        const key = brand.toLowerCase();
+        const pages = social.filter((s) => s.side === 'MPG' && s.brand.toLowerCase().includes(key) && parseFloat(s.followers) > 0);
+        const top = pages.sort((x, y) => y.followers - x.followers)[0];
+        return {brand, division: b.division, index: b.ratios.length ? Math.round(b.ratios.reduce((x, y) => x + y, 0) / b.ratios.length * 100) : null,
+          categories: [...b.cats].join(', '), followers: top ? parseFloat(top.followers) : null, platform: top ? top.platform : ''};
+      }).sort((a, b) => (a.index ?? 999) - (b.index ?? 999));
+    }
+  });
+  dash.calc('divsum', {
+    title: 'Division headline figures',
+    description: 'Per division: categories where MPG is below the competitor median, number of rivals tracked (incl. those spanning both divisions), largest Egypt-specific competitor page, largest MPG page in that division, and competitor moves tagged to it.',
+    inputs: ['index', 'social', 'activity', 'rivals'],
+    fn: (index, social, activity, rivals) => {
+      const f = (r) => parseFloat(r.followers) || 0;
+      const divOf = (c) => /home|laundry|detergent|dish|clean/i.test(c) && !/cosmetic/i.test(c) ? 'Home care' : /cosmetic|deodor|skin|hair|shav/i.test(c) && !/home/i.test(c) ? 'Cosmetics' : 'Both';
+      return ['Cosmetics', 'Home care'].map((dv) => {
+        const ix = index.filter((r) => r.division === dv);
+        return {division: dv, cheaper: ix.filter((r) => r.index < 100).length, total: ix.length,
+          rivals: rivals.filter((r) => r.division === dv || r.division === 'Both').length,
+          comp_reach: Math.max(0, ...social.filter((r) => r.side === 'Competitor' && r.division === dv && r.scope === 'Egypt page').map(f)),
+          own_reach: Math.max(0, ...social.filter((r) => r.side === 'MPG' && r.division === dv).map(f)),
+          moves: activity.filter((a) => { const d = divOf(a.category); return d === dv || d === 'Both'; }).length};
+      });
+    }
+  });
+
+  const S = window.mpgS;
+  S.enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+  S.h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  S.fmtK = (n) => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(Math.round(n));
+  S.inDiv = (d) => d === S.div || d === 'Both' || d === 'Group';
+  S.wait = (el, d, msg) => {
+    if (d.status === 'ok') { el.classList.remove('dash-skeleton'); return false; }
+    if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+    el.replaceChildren(d.status === 'error' ? S.h('div', 'err', msg || 'This data failed to load.') : document.createTextNode(el.tagName === 'TBODY' ? '' : '—'));
+    return true;
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  S.svg = (id, cls) => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', cls || 'pk'); s.setAttribute('aria-hidden', 'true'); const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#' + id); s.append(u); return s; };
+  S.PACK = {'Deodorant roll-on': 'rollon', 'Glycerin & skin cream': 'tube', 'Body lotion': 'pump', 'Shower gel': 'pump', 'Liquid hand soap': 'pump', "Men's hair gel": 'jar',
+    'Shaving foam': 'aerosol', 'Dishwashing liquid': 'dish', 'Dish liquid family size': 'jerry', 'Multipurpose cleaner': 'dish', 'Kitchen degreaser': 'trigger', 'Bathroom cleaner': 'trigger',
+    'Glass cleaner': 'trigger', 'Air freshener': 'aerosol', 'Wood polish': 'aerosol', 'Shoe polish liquid': 'shoe', 'Shoe care specialty': 'shoe', 'Drain cleaner': 'dish', 'Sponges & scourers': 'sponge'};
+  S.packFor = (cat) => {
+    if (S.PACK[cat]) return S.PACK[cat];
+    const c = String(cat).toLowerCase();
+    return /deodor|roll/.test(c) ? 'rollon' : /gel|hair/.test(c) ? 'jar' : /shoe/.test(c) ? 'shoe' : /shav|foam|air|polish/.test(c) ? 'aerosol' : /cream|glycerin/.test(c) ? 'tube' : /dish/.test(c) ? 'dish' : /clean|glass|degreas/.test(c) ? 'trigger' : 'pump';
+  };
+  S.pack = (cat) => S.svg('pk-' + S.packFor(cat));
+  S.photos = () => { const d = dash.data('photos'); return d.status === 'ok' ? d.data.filter((r) => /^(\/_blob\/|img\/)/.test(r.img || '')) : []; };
+  S.photoFor = (brand, sku) => { const all = S.photos(); const r = all.find((x) => x.brand === brand && x.sku === sku) || (sku == null ? all.find((x) => x.brand === brand) : null); return r ? r.img : null; };
+  S.img = (src, alt, cls) => { const w = S.h('span', cls); const i = document.createElement('img'); i.src = src; i.alt = alt || ''; i.loading = 'lazy'; w.append(i); return w; };
+  S.lolli = (r) => {
+    const row = S.h('div', 'lrow' + (r.own ? ' own' : ''));
+    const nm = S.h('div', 'nm'); if (r.photo) nm.append(S.img(r.photo, r.name, 'thumb')); else if (r.pack) nm.append(S.pack(r.pack)); nm.append(S.h('span', null, r.name)); if (r.small) nm.append(S.h('small', null, r.small)); if (r.tip) nm.title = r.tip;
+    const tr = S.h('div', 'ltrack'); const st = S.h('div', 'lstem'); st.style.width = r.pct + '%'; const hd = S.h('div', 'lhead'); hd.style.left = r.pct + '%'; tr.append(st, hd);
+    row.append(nm, tr, r.val); return row;
+  };
+  const root = document.getElementById('mx');
+  root.style.setProperty('--mx-own', dash.colors[0]);
+  dash.colors.forEach((c, i) => root.style.setProperty('--c' + i, c));
+}
+</script>
+
+<script>
+{
+  const S = window.mpgS; const {h, enc, wait} = S;
+  const sumRow = (dv) => { const d = dash.data('divsum'); return d.status === 'ok' && d.data ? d.data.find((r) => r.division === dv) : null; };
+  const fmt = {cheaper: (r) => r.cheaper + '/' + r.total, rivals: (r) => String(r.rivals), comp_reach: (r) => r.comp_reach ? S.fmtK(r.comp_reach) : 'none', own_reach: (r) => r.own_reach ? S.fmtK(r.own_reach) : 'none'};
+  [['hc', 'Cosmetics'], ['hh', 'Home care']].forEach(([p, dv]) => {
+    [['cheap', 'cheaper'], ['rivals', 'rivals'], ['comp', 'comp_reach']].forEach(([k, field]) => {
+      dash.draw(p + '-' + k, (el) => { const r = sumRow(dv); el.textContent = r ? fmt[field](r) : '—'; });
+    });
+  });
+  [['cheap', 'cheaper'], ['rivals', 'rivals'], ['comp', 'comp_reach'], ['own', 'own_reach']].forEach(([k, field]) => {
+    dash.draw('dk-' + k, (el) => {
+      if (S.div) el.dataset.where = 'division=' + enc(S.div);
+      const r = S.div ? sumRow(S.div) : null; el.textContent = r ? fmt[field](r) : '—';
+    });
+  });
+
+  dash.draw('rivals', (el) => {
+    const d = dash.data('rivals');
+    if (wait(el, d)) return;
+    const tr = {High: 0, Medium: 1, Low: 2};
+    const rows = d.data.filter((r) => S.inDiv(r.division)).sort((a, b) => (tr[a.threat] - tr[b.threat]) || ((parseFloat(b.fb_followers) || 0) - (parseFloat(a.fb_followers) || 0)));
+    el.replaceChildren(...rows.map((r) => {
+      const c = h('article', 'rv' + (r.threat === 'High' ? ' hi' : ''));
+      const top = h('div', 'top'); const t = h('div');
+      const nm = h('div', 'nm', r.rival); nm.dataset.source = 'rivals'; nm.dataset.field = 'rival'; nm.dataset.where = 'rival=' + enc(r.rival);
+      t.append(nm, h('div', 'org', r.owner + ' · ' + r.origin));
+      const rp = S.photos().map((x) => ({x, i: r.rival.toLowerCase().indexOf(x.brand.toLowerCase())})).filter((o) => o.i >= 0).sort((a, b) => a.i - b.i)[0];
+      top.append(rp ? S.img(rp.x.img, r.rival, 'rvph') : S.svg('pk-' + (r.pack === 'jerrycan' ? 'jerry' : r.pack)), t);
+      const chips = h('div', 'chips'); chips.append(h('span', 'chip' + (r.threat === 'High' ? ' hi' : ''), r.threat + ' threat'), h('span', 'chip', r.categories));
+      const st = h('div', 'stat');
+      const f = parseFloat(r.fb_followers);
+      const big = h('b', null, f ? S.fmtK(f) : '—');
+      if (f) { big.dataset.source = 'rivals'; big.dataset.field = 'fb_followers'; big.dataset.where = 'rival=' + enc(r.rival); }
+      st.append(big, h('span', null, f ? 'followers · ' + r.followers_note : r.followers_note));
+      const fights = h('div', 'row'); fights.append(h('i', null, 'Fights MPG brands')); const fc = h('div', 'chips'); r.fights.split(',').forEach((b) => fc.append(h('span', 'chip own', b.trim()))); fights.append(fc);
+      const price = h('div', 'row'); price.append(h('i', null, 'Price vs MPG'), document.createTextNode(r.price_vs_mpg));
+      const move = h('div', 'row'); move.append(h('i', null, 'Latest move'), document.createTextNode(r.latest_move));
+      c.append(top, chips, st, fights, price, move); return c;
+    }));
+  });
+
+  const SHELF = {c: ['Glysolid', 'Care & More', 'Kamill', 'Man Zone', 'Shave Code', 'Trio Pro', 'Vebix'], h: ['Motion', 'Hui', 'Mr. Bubbles', 'Crown', 'Wipex']};
+  const PK = {Glysolid: 'tube', 'Care & More': 'jar', Kamill: 'pump', 'Man Zone': 'jar', 'Shave Code': 'aerosol', 'Trio Pro': 'rollon', Vebix: 'rollon', Motion: 'trigger', Hui: 'trigger', 'Mr. Bubbles': 'jerry', Crown: 'shoe', Wipex: 'sponge'};
+  ['c', 'h'].forEach((k) => dash.draw('shelf-' + k, (el) => {
+    el.replaceChildren(...SHELF[k].map((b) => {
+      const f = h('div', 'pt'); const src = S.photoFor(b);
+      if (src) f.append(S.img(src, b)); else { const s = h('span'); s.style.background = 'transparent'; s.style.boxShadow = 'none'; s.append(S.svg('pk-' + PK[b])); f.append(s); }
+      f.append(h('small', null, b)); return f;
+    }));
+  }));
+
+  const fmtE = (v) => Math.round(+v).toLocaleString('en-US');
+  dash.draw('spendchart', (el) => {
+    const d = dash.data('spend');
+    if (wait(el, d)) return;
+    const rows = d.data.filter((r) => S.inDiv(r.division)).sort((a, b) => b.spend_mid_egp_m - a.spend_mid_egp_m);
+    const max = Math.max(...rows.map((r) => +r.spend_high_egp_m)) || 1;
+    el.replaceChildren(...rows.map((r) => {
+      const row = h('div', 'lrow');
+      const nm = h('div', 'nm'); const rp = S.photos().map((x) => ({x, i: r.rival.toLowerCase().indexOf(x.brand.toLowerCase())})).filter((o) => o.i >= 0).sort((a, b) => a.i - b.i)[0];
+      if (rp) nm.append(S.img(rp.x.img, r.rival, 'thumb')); nm.append(h('span', null, r.rival.replace(/ \(.*\)$/, ''))); nm.title = r.rival;
+      const tr = h('div', 'ltrack'); const bar = h('div'); bar.style.cssText = 'position:absolute;top:5px;height:12px;border-radius:6px;background:color-mix(in srgb,var(--div) 55%,transparent)';
+      bar.style.left = (r.spend_low_egp_m / max * 96 + 2) + '%'; bar.style.width = Math.max(1.5, (r.spend_high_egp_m - r.spend_low_egp_m) / max * 96) + '%';
+      const dot = h('div', 'lhead'); dot.style.left = (r.spend_mid_egp_m / max * 96 + 2) + '%'; dot.style.background = 'var(--div)';
+      tr.append(bar, dot);
+      const v = h('div', 'val'); const lo = h('b', null, fmtE(r.spend_low_egp_m)); lo.dataset.source = 'spend'; lo.dataset.field = 'spend_low_egp_m'; lo.dataset.where = 'rival=' + enc(r.rival);
+      const hi = h('b', null, fmtE(r.spend_high_egp_m)); hi.dataset.source = 'spend'; hi.dataset.field = 'spend_high_egp_m'; hi.dataset.where = 'rival=' + enc(r.rival);
+      v.append(h('span', 'lbl', 'EGP '), lo, document.createTextNode('–'), hi, h('span', 'lbl', 'm · $' + r.spend_low_usd_m + '–' + r.spend_high_usd_m + 'm'));
+      row.append(nm, tr, v); return row;
+    }));
+  });
+  dash.draw('spendtable', (el) => {
+    const d = dash.data('spend');
+    if (wait(el, d)) return;
+    el.replaceChildren(...d.data.filter((r) => S.inDiv(r.division)).map((r) => {
+      const tr = h('tr'); tr.dataset.key = enc(r.rival);
+      tr.append(h('td', null, r.rival), h('td', 'n', fmtE(r.sales_low_egp_m)), h('td', 'n', fmtE(r.sales_high_egp_m)), h('td', 'n', r.pct_low + '%'), h('td', 'n', r.pct_high + '%'), h('td', null, r.sales_basis), h('td', null, r.pct_basis), h('td', null, r.confidence));
+      return tr;
+    }));
+  });
+
+  dash.draw('playbook', (el) => {
+    const d = dash.data('playbook');
+    if (wait(el, d)) return;
+    const split = (s) => String(s || '').split('|').map((x) => x.trim()).filter(Boolean);
+    el.replaceChildren(...d.data.filter((r) => S.inDiv(r.division)).map((r) => {
+      const c = h('article', 'pb');
+      const hd = h('div', 'pb-head');
+      const rp = S.photos().map((x) => ({x, i: r.rival.toLowerCase().indexOf(x.brand.toLowerCase())})).filter((o) => o.i >= 0).sort((a, b) => a.i - b.i)[0];
+      hd.append(rp ? S.img(rp.x.img, r.rival, 'rvph') : S.svg('ic-mega', 'pk'));
+      const t = h('div'); const nm = h('h3', null, r.rival); nm.dataset.source = 'playbook'; nm.dataset.field = 'rival'; nm.dataset.where = 'rival=' + enc(r.rival);
+      const fc = h('div', 'chips'); fc.style.marginTop = '6px'; split(r.fights.replace(/,/g, '|')).forEach((b) => fc.append(h('span', 'chip own', b)));
+      t.append(nm, h('p', 'pos', r.positioning), fc);
+      const sd = dash.data('spend'); const sp = sd.status === 'ok' ? sd.data.find((x) => x.rival === r.rival) : null;
+      if (sp) { const sl = h('div', 'chips'); sl.style.marginTop = '8px'; const c1 = h('span', 'chip', 'Est. marketing spend: EGP ' + fmtE(sp.spend_low_egp_m) + '–' + fmtE(sp.spend_high_egp_m) + 'm a year (≈ $' + sp.spend_low_usd_m + '–' + sp.spend_high_usd_m + 'm)'); c1.dataset.source = 'spend'; c1.dataset.field = 'spend_mid_egp_m'; c1.dataset.where = 'rival=' + enc(r.rival); sl.append(c1, h('span', 'chip', sp.confidence + ' confidence')); t.append(sl); }
+      hd.append(t);
+      const g = h('div', 'pb-grid');
+      const field = (label, val, list) => { if (!val || /^not found\.?$/i.test(val.trim())) return; const b = h('div'); b.append(h('i', null, label)); if (list) { const ul = h('ul'); split(val).forEach((x) => ul.append(h('li', null, x))); b.append(ul); } else b.append(h('p', null, val)); g.append(b); };
+      field('What they say', r.key_messages, true);
+      field('Where they spend', r.channels, true);
+      field('Faces they use', r.ambassadors, true);
+      field('Promotions and pricing', r.promo_pricing, false);
+      field('Social media style', r.social_style, false);
+      field('Seasonal moments', r.seasonal, false);
+      field('Recent moves', r.recent, true);
+      const v = h('div', 'pb-verdict');
+      [['w', 'What works for them', r.strength], ['g', 'Gap MPG can use', r.weakness], ['m', 'MPG move', r.mpg_lesson]].forEach(([k, lab, txt]) => { const b = h('div', k); b.append(h('h4', null, lab), h('p', null, txt)); v.append(b); });
+      const src = h('div', 'pb-src'); src.append(h('span', null, 'Sources:'));
+      String(r.sources || '').split(/\s+/).filter((u) => /^https?:\/\//.test(u)).forEach((u) => { const a = h('a', null, u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]); a.href = u; a.target = '_blank'; a.rel = 'noopener'; src.append(a); });
+      c.append(hd, g, v, src); return c;
+    }));
+  });
+
+  dash.draw('h2h', (el) => {
+    const d = dash.data('matchups');
+    if (wait(el, d)) return;
+    const rows = d.data.filter((r) => S.inDiv(r.division));
+    const side = (r, k, us) => {
+      const c = h('div', 'side' + (us ? ' us' : ''));
+      const ph = h('div', 'ph'); const src = r[k + '_img'];
+      if (src && /^(\/_blob\/|img\/)/.test(src)) { const im = document.createElement('img'); im.src = src; im.alt = r[k + '_product']; im.loading = 'lazy'; ph.append(im); } else ph.append(S.pack(r.aisle));
+      const nm = h('div', 'pn', r[k + '_product']);
+      const pp = h('div', 'pp'); const pr = h('b', null, r[k + '_price'] ? 'EGP ' + r[k + '_price'] : 'no online price');
+      if (r[k + '_price']) { pr.dataset.source = 'matchups'; pr.dataset.field = k + '_price'; pr.dataset.where = 'pair=' + enc(r.pair); }
+      pp.append(pr, h('span', null, r[k + '_size'] + (r[k + '_per100'] ? ' · ' + r[k + '_per100'] + ' per 100' : '')));
+      c.append(ph, h('div', 'who2', us ? 'MPG · ' + r.mpg_brand : 'Rival · ' + r.rival_brand), nm, pp); return c;
+    };
+    el.replaceChildren(...rows.map((r) => {
+      const card = h('article', 'mu');
+      const hd = h('div', 'mu-head'); const l = h('div'); l.append(h('div', 'aisle', r.aisle), h('h3', null, r.mpg_brand + ' vs ' + r.rival_brand));
+      const v = h('span', 'verdict', r.verdict); v.dataset.source = 'matchups'; v.dataset.field = 'verdict'; v.dataset.where = 'pair=' + enc(r.pair);
+      hd.append(l, v);
+      const pair = h('div', 'mu-pair'); pair.append(side(r, 'mpg', true), h('div', 'vs', 'vs'), side(r, 'rival', false));
+      const pc = h('div', 'pc');
+      [['pros', 'Where ' + r.mpg_brand + ' wins'], ['cons', 'Where ' + r.rival_brand + ' wins']].forEach(([k, t]) => {
+        const b = h('div', k); b.append(h('h4', null, t)); const ul = h('ul'); String(r[k] || '').split('|').filter(Boolean).forEach((x) => ul.append(h('li', null, x.trim()))); b.append(ul); pc.append(b);
+      });
+      card.append(hd, pair, pc); return card;
+    }));
+  });
+
+  dash.draw('index', (el) => {
+    const d = dash.data('index');
+    if (wait(el, d)) return;
+    const rows = d.data.filter((r) => S.inDiv(r.division)).sort((a, b) => a.index - b.index);
+    if (!rows.length) { el.replaceChildren(h('div', 'note', 'No aisles to compare yet.')); return; }
+    const lo = Math.max(0, Math.min(...rows.map((r) => r.index)) - 24), hi = Math.max(...rows.map((r) => r.index), 130) + 24;
+    const pos = (v) => (v - lo) / (hi - lo) * 100;
+    const mid = pos(100);
+    const rowsEl = rows.map((r) => {
+      const row = h('div', 'drow');
+      const nm = h('div', 'nm'); nm.append(S.pack(r.category), h('span', null, r.category)); nm.title = 'MPG ' + r.own_per100 + ' vs rivals ' + r.comp_median + ' EGP per 100';
+      const tr = h('div', 'dtrack');
+      const p = pos(r.index), cheap = r.index < 100;
+      const bar = h('div', 'dbar ' + (cheap ? 'cheap' : 'dear'));
+      bar.style.left = Math.min(p, mid) + '%'; bar.style.width = Math.abs(p - mid) + '%';
+      const v = h('div', 'dval', r.index + '%');
+      v.dataset.source = 'index'; v.dataset.field = 'index'; v.dataset.where = 'category=' + enc(r.category);
+      if (cheap) { v.style.right = (100 - p) + '%'; v.style.paddingRight = '7px'; } else { v.style.left = p + '%'; v.style.paddingLeft = '7px'; }
+      const m = h('div', 'dmid'); m.style.left = mid + '%';
+      tr.append(bar, m, v); row.append(nm, tr); return row;
+    });
+    const ax = h('div', 'daxis'); const axl = h('div'); const axr = h('div');
+    const s1 = h('span', null, '← MPG cheaper'); s1.style.right = (100 - mid) + '%'; s1.style.paddingRight = '8px';
+    const s2 = h('span', null, 'dearer →'); s2.style.left = mid + '%'; s2.style.paddingLeft = '8px';
+    axr.append(s1, s2); ax.append(axl, axr);
+    el.replaceChildren(...rowsEl, ax);
+  });
+
+  dash.draw('toplist', (el) => {
+    const d = dash.data('insights');
+    if (wait(el, d)) return;
+    const rows = d.data.filter((r) => r.priority === 'High' && S.inDiv(r.division)).slice(0, 5);
+    el.replaceChildren(...rows.map((r) => {
+      const c = h('div');
+      const chips = h('div', 'chips'); chips.append(h('span', 'chip ' + (r.type === 'Opportunity' ? 'op' : r.type === 'Watch' ? 'wt' : 'hi'), r.type), h('span', 'chip own', r.brand));
+      const t = h('h3', null, r.headline);
+      t.dataset.source = 'insights'; t.dataset.field = 'headline'; t.dataset.where = 'headline=' + enc(r.headline);
+      c.append(chips, t); return c;
+    }));
+  });
+
+  dash.draw('tiles', (el) => {
+    const d = dash.data('brands');
+    if (wait(el, d)) return;
+    el.replaceChildren(...d.data.filter((r) => S.inDiv(r.division)).map((r) => {
+      const t = h('div', 'tile');
+      const first = r.categories.split(', ')[0];
+      const ix = h('div', 'ix' + ((r.index || 0) >= 100 ? ' dear' : ''), r.index == null ? '—' : r.index + '%');
+      ix.dataset.source = 'brands'; ix.dataset.field = 'index'; ix.dataset.where = 'brand=' + enc(r.brand);
+      const ixl = h('div', 'ixl', r.index == null ? 'no rival prices found' : r.index < 100 ? 'of rivals’ median price' : 'above rivals’ median price');
+      const soc = h('div', 'soc'); soc.append(h('span', null, r.platform ? 'Biggest page · ' + r.platform : 'Social page'));
+      const fb = h('b', r.followers ? null : 'none', r.followers ? S.fmtK(r.followers) : 'none found');
+      if (r.followers) { fb.dataset.source = 'brands'; fb.dataset.field = 'followers'; fb.dataset.where = 'brand=' + enc(r.brand); }
+      soc.append(fb);
+      const tp = S.photoFor(r.brand); t.append(tp ? S.img(tp, r.brand, 'tph') : S.pack(first), h('div', 'bn', r.brand), ix, ixl, h('div', 'ixl', r.categories), soc); return t;
+    }));
+  });
+
+  dash.draw('market', (el) => {
+    const d = dash.data('market');
+    if (wait(el, d)) return;
+    el.replaceChildren(...d.data.filter((r) => S.inDiv(r.division)).map((r) => {
+      const c = h('div');
+      const v = h('div', 'mv', r.value); v.dataset.source = 'market'; v.dataset.field = 'value'; v.dataset.where = 'metric=' + enc(r.metric);
+      c.append(v, h('div', 'mm', r.metric), h('div', 'mn', [r.note, r.source].filter(Boolean).join(' · ')));
+      return c;
+    }));
+  });
+}
+</script>
+
+<script>
+{
+  const S = window.mpgS; const {h, enc, wait} = S;
+  dash.draw('catsel', (el) => {
+    const p = dash.data('prices'), ix = dash.data('index');
+    if (p.status !== 'ok') { el.replaceChildren(); return; }
+    const list = [...new Set(p.data.filter((r) => S.inDiv(r.division)).map((r) => r.category))];
+    if (!list.length) { el.replaceChildren(); return; }
+    if (!list.includes(S.cat)) S.cat = ['Deodorant roll-on', 'Dish liquid family size'].find((c) => list.includes(c)) || list[0];
+    const idx = {}; (ix.status === 'ok' ? ix.data : []).forEach((r) => { idx[r.category] = r.index; });
+    el.replaceChildren(...list.map((c) => {
+      const b = h('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(c === S.cat));
+      b.append(S.pack(c), h('span', null, c));
+      if (idx[c] != null) { const s = h('span', 'ixs', 'MPG ' + idx[c] + '%'); s.dataset.source = 'index'; s.dataset.field = 'index'; s.dataset.where = 'category=' + enc(c); b.append(s); }
+      b.onclick = () => { S.cat = c; dash.draw('catsel'); dash.draw('ladder'); };
+      return b;
+    }));
+  });
+  dash.draw('ladder', (el) => {
+    const d = dash.data('prices');
+    if (wait(el, d)) return;
+    const rows = d.data.filter((r) => r.category === S.cat).sort((a, b) => a.egp_per_100 - b.egp_per_100);
+    const max = Math.max(...rows.map((r) => +r.egp_per_100)) || 1;
+    el.replaceChildren(...rows.map((r) => {
+      const v = h('div', 'val');
+      const p = h('b', null, (+r.egp_per_100).toFixed(r.unit === 'pc' ? 1 : 0));
+      p.dataset.source = 'prices'; p.dataset.field = 'egp_per_100'; p.dataset.where = 'brand=' + enc(r.brand) + '&sku=' + enc(r.sku);
+      const rng = r.price_low === r.price_high ? 'EGP ' + r.price_low : 'EGP ' + r.price_low + '–' + r.price_high;
+      v.append(p, h('span', 'lbl', ' · ' + rng + ' / ' + r.size + (r.unit === 'pc' ? ' pc' : r.unit)));
+      return S.lolli({own: r.own === 'Yes', pack: r.category, photo: S.photoFor(r.brand, r.sku), name: r.brand, small: r.sku, tip: r.brand + ' · ' + r.sku + ' · ' + r.checked, pct: r.egp_per_100 / max * 96 + 2, val: v});
+    }));
+  });
+  dash.draw('ptable', (el) => {
+    const d = dash.data('prices');
+    if (wait(el, d)) return;
+    el.replaceChildren(...d.data.filter((r) => S.inDiv(r.division)).map((r) => {
+      const tr = h('tr'); tr.dataset.key = enc(r.brand) + ',' + enc(r.sku);
+      tr.append(h('td', null, r.category), h('td', r.own === 'Yes' ? 'own-t' : null, r.brand), h('td', null, r.sku + ' (' + r.size + (r.unit === 'pc' ? ' pc' : ' ' + r.unit) + ')'),
+        h('td', 'n', r.price_low), h('td', 'n', r.price_high), h('td', 'n', (+r.egp_per_100).toFixed(1)), h('td', null, r.tier), h('td', null, r.owner), h('td', null, r.checked));
+      return tr;
+    }));
+  });
+}
+</script>
+
+<script>
+{
+  const S = window.mpgS; const {h, enc, wait} = S;
+  const nice = (b) => b.replace(' (Middle East)', '').replace('Misr Pyramids Group (MPG)', 'MPG group');
+  dash.draw('socialbars', (el) => {
+    const d = dash.data('social');
+    if (wait(el, d)) return;
+    const rows = d.data.filter((r) => r.followers && S.inDiv(r.division)).sort((a, b) => b.followers - a.followers);
+    const lmax = Math.log10(Math.max(...rows.map((r) => +r.followers))), lmin = 2.5;
+    el.replaceChildren(...rows.map((r) => {
+      const v = h('div', 'val'); const b = h('b', null, S.fmtK(+r.followers) + (r.scope !== 'Egypt page' ? '*' : ''));
+      b.dataset.source = 'social'; b.dataset.field = 'followers'; b.dataset.where = 'brand=' + enc(r.brand) + '&platform=' + enc(r.platform); v.append(b);
+      return S.lolli({own: r.side === 'MPG', name: nice(r.brand), small: r.platform === 'Facebook' ? 'FB' : r.platform === 'Instagram' ? 'IG' : r.platform, tip: r.style, pct: Math.max(2, (Math.log10(r.followers) - lmin) / (lmax - lmin) * 96 + 2), val: v});
+    }));
+  });
+  dash.draw('socialown', (el) => {
+    const d = dash.data('social');
+    if (wait(el, d)) return;
+    el.replaceChildren(...d.data.filter((r) => r.side === 'MPG' && S.inDiv(r.division)).map((r) => {
+      const row = h('div', 'lrow own'); row.style.gridTemplateColumns = 'minmax(0,1fr) auto';
+      const nm = h('div', 'nm'); nm.append(h('span', null, nice(r.brand)), h('small', null, r.platform + (r.last_post && r.last_post !== 'n.v.' ? ' · last post ' + r.last_post.slice(0, 10) : '')));
+      nm.title = r.style;
+      const v = h('div', 'val'); const found = !r.followers && /^Page found/.test(r.followers_text || ''); const b = h('b', null, r.followers ? S.fmtK(+r.followers) : found ? 'count hidden' : 'missing'); if (!r.followers) b.style.color = found ? 'var(--color-fg-muted)' : 'var(--color-bad)';
+      if (r.followers) { b.dataset.source = 'social'; b.dataset.field = 'followers'; b.dataset.where = 'brand=' + enc(r.brand) + '&platform=' + enc(r.platform); }
+      v.append(b); row.append(nm, v); return row;
+    }));
+  });
+
+  const divOf = (c) => /home|laundry|detergent|dish|clean/i.test(c) && !/cosmetic/i.test(c) ? 'Home care' : /cosmetic|deodor|skin|hair|shav/i.test(c) && !/home/i.test(c) ? 'Cosmetics' : 'Both';
+  const iconOf = (r) => {
+    const t = (r.title + ' ' + r.category).toLowerCase();
+    return /factory|plant|invest|capacity|line/.test(t) ? 'ic-factory' : /price|inflation|raise/.test(t) ? 'ic-tag' : /private label|discount|kazyon|breadfast|carrefour|talabat/.test(t) ? 'ic-cart'
+      : /ooh|billboard|campaign|road|screens/.test(t) ? 'ic-board' : /ambassador|star|celebrity|creator|fahita|ronaldo|kiwan|karim|sabri/.test(t) ? 'ic-star' : /market|context|season/.test(t) ? 'ic-chart' : 'ic-board';
+  };
+  dash.draw('activity', (el) => {
+    const d = dash.data('activity');
+    if (wait(el, d)) return;
+    el.replaceChildren(...d.data.filter((r) => S.inDiv(divOf(r.category))).map((r) => {
+      const c = h('div', 'card');
+      const who = h('div', 'who'); const ic = h('div', 'ico'); ic.append(S.svg(iconOf(r), 'icn'));
+      const txt = h('div'); txt.append(h('div', null, r.brand), h('div', 'lbl', (r.date || 'n.v.') + ' · ' + r.category));
+      who.append(ic, txt);
+      const t = h('h3', null, r.title);
+      t.dataset.source = 'activity'; t.dataset.field = 'title'; t.dataset.where = 'title=' + enc(r.title);
+      c.append(who, t, h('p', null, r.detail));
+      if (/^https?:\/\//.test(r.source || '')) { const a = h('a', null, 'Source: ' + r.source.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]); a.href = r.source; a.target = '_blank'; a.rel = 'noopener'; c.append(a); }
+      return c;
+    }));
+  });
+  dash.draw('designtable', (el) => {
+    const d = dash.data('design');
+    if (wait(el, d)) return;
+    el.replaceChildren(...d.data.filter((r) => S.inDiv(r.division)).map((r) => {
+      const tr = h('tr'); tr.dataset.key = enc(r.brand) + ',' + enc(r.category);
+      tr.append(h('td', r.own === 'Yes' ? 'own-t' : null, r.brand), h('td', null, r.category), h('td', null, r.format), h('td', null, r.look), h('td', null, r.key_claims), h('td', null, r.positioning));
+      return tr;
+    }));
+  });
+}
+</script>
+
+<script>
+{
+  const S = window.mpgS; const {h, enc, wait} = S;
+  const MPG = /Vebix|Glysolid|Trio|MPG/;
+  const HOMEC = /Dish|cleaner|Shoe|Glass/i;
+  dash.draw('gulfsel', (el) => {
+    const d = dash.data('gulf');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const list = [...new Set(d.data.filter((r) => S.inDiv(HOMEC.test(r.category) ? 'Home care' : 'Cosmetics')).map((r) => r.category))];
+    if (!list.length) { el.replaceChildren(); return; }
+    if (!list.includes(S.gcat)) S.gcat = list[0];
+    el.replaceChildren(...list.map((c) => {
+      const b = h('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(c === S.gcat));
+      b.append(S.pack(c), h('span', null, c.replace(/ ~?\d.*$/, '')));
+      b.onclick = () => { S.gcat = c; dash.draw('gulfsel'); dash.draw('gulfbars'); };
+      return b;
+    }));
+  });
+  dash.draw('gulfbars', (el) => {
+    const d = dash.data('gulf');
+    if (wait(el, d)) return;
+    const rows = d.data.filter((r) => r.category === S.gcat && r.usd_per_100).sort((a, b) => a.usd_per_100 - b.usd_per_100);
+    const max = Math.max(...rows.map((r) => +r.usd_per_100)) || 1;
+    el.replaceChildren(...rows.map((r) => {
+      const v = h('div', 'val');
+      const p = h('b', null, '$' + (+r.usd_per_100).toFixed(2));
+      p.dataset.source = 'gulf'; p.dataset.field = 'usd_per_100'; p.dataset.where = 'country=' + enc(r.country) + '&brand=' + enc(r.brand) + '&sku=' + enc(r.sku);
+      v.append(p, h('span', 'lbl', ' · ' + r.price_local + ' ' + r.currency + ' / ' + r.size));
+      return S.lolli({own: MPG.test(r.brand), pack: r.category, photo: S.photoFor(r.brand.replace(/ \(.*$/, '').replace(/^Eva.*/, 'Eva')), name: r.brand, small: r.country, tip: r.sku + ' · ' + r.retailer, pct: r.usd_per_100 / max * 96 + 2, val: v});
+    }));
+  });
+  dash.draw('insights', (el) => {
+    const d = dash.data('insights');
+    if (wait(el, d)) return;
+    const pr = {High: 0, Medium: 1, Low: 2};
+    el.replaceChildren(...d.data.filter((r) => S.inDiv(r.division)).sort((a, b) => pr[a.priority] - pr[b.priority]).map((r) => {
+      const c = h('div', 'card');
+      const chips = h('div', 'chips');
+      chips.append(h('span', 'chip' + (r.priority === 'High' ? ' hi' : ''), r.priority), h('span', 'chip ' + (r.type === 'Opportunity' ? 'op' : r.type === 'Watch' ? 'wt' : ''), r.type), h('span', 'chip own', r.brand));
+      const t = h('h3', null, r.headline);
+      t.dataset.source = 'insights'; t.dataset.field = 'headline'; t.dataset.where = 'headline=' + enc(r.headline);
+      c.append(chips, t, h('p', null, r.detail));
+      return c;
+    }));
+  });
+}
+</script>
+
+<script>
+{
+  const S = window.mpgS;
+  const ALL = ['shelf-c', 'shelf-h', 'dk-cheap', 'dk-rivals', 'dk-comp', 'dk-own', 'rivals', 'h2h', 'spendchart', 'spendtable', 'playbook', 'index', 'toplist', 'tiles', 'market', 'catsel', 'ladder', 'ptable', 'socialbars', 'socialown', 'activity', 'designtable', 'gulfsel', 'gulfbars', 'insights'];
+  const SECS = ['overview', 'rivals', 'h2h', 'prices', 'social', 'design', 'playbook', 'gulf', 'market', 'actions'];
+  const slug = (dv) => dv === 'Cosmetics' ? 'cosmetics' : 'detergents';
+  const home = document.getElementById('home'), dv = document.getElementById('dv');
+  const top = () => { const t = document.getElementById('mx'); if (t) t.scrollIntoView({block: 'start'}); };
+  const render = () => {
+    home.hidden = !!S.div;
+    dv.hidden = !S.div;
+    dv.className = 'dv ' + (S.div === 'Home care' ? 'home' : 'cos');
+    document.querySelectorAll('#dv [data-only]').forEach((e) => { e.hidden = e.dataset.only !== S.div; });
+    document.querySelectorAll('#dv [data-pane]').forEach((e) => { e.hidden = e.dataset.pane !== S.sec; });
+    document.querySelectorAll('#tabs [data-sec]').forEach((b) => b.setAttribute('aria-current', String(b.dataset.sec === S.sec)));
+  };
+  const open = (div, sec) => {
+    S.div = div; S.sec = SECS.includes(sec) ? sec : 'overview'; S.cat = null; S.gcat = null;
+    render(); ALL.forEach((n) => dash.draw(n)); top();
+    dash.setLink(slug(div) + (S.sec === 'overview' ? '' : '-' + S.sec));
+  };
+  const goSec = (sec) => {
+    S.sec = sec; render(); top();
+    const cur = document.querySelector('#tabs [aria-current=true]'); if (cur) cur.scrollIntoView({inline: 'center', block: 'nearest'});
+    dash.setLink(slug(S.div) + (sec === 'overview' ? '' : '-' + sec));
+  };
+  const goHome = () => { S.div = null; render(); top(); dash.setLink('home'); };
+  document.querySelectorAll('#mx [data-open]').forEach((el) => {
+    el.addEventListener('click', (e) => { e.stopPropagation(); open(el.dataset.open); });
+    if (el.tagName === 'ARTICLE') el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el.dataset.open); } });
+  });
+  document.querySelectorAll('#mx [data-home]').forEach((b) => b.addEventListener('click', goHome));
+  document.querySelectorAll('#dv [data-sec]').forEach((b) => b.addEventListener('click', () => goSec(b.dataset.sec)));
+  const hsh = (location.hash || '').slice(1);
+  const m = hsh.match(/^(cosmetics|detergents)(?:-(\w+))?$/);
+  if (m) open(m[1] === 'cosmetics' ? 'Cosmetics' : 'Home care', m[2]); else render();
+  window.addEventListener('beforeprint', () => { if (S.div) document.querySelectorAll('#dv [data-pane]').forEach((e) => { e.hidden = false; }); document.querySelectorAll('#mx details').forEach((x) => { x.open = true; }); });
+  window.addEventListener('afterprint', render);
+}
+</script>
+
+</div>
+<p class="site-foot">Internal competitive analysis for Misr Pyramids Group, December 2026. Prices, social counts and campaigns from public sources (Carrefour Egypt, Amazon.eg, noon.com, Talabat, Facebook, Instagram, trade press); spend figures are modelled estimates. Product photos are retailer listing images (noon.com Egypt).</p>
+</body>
+</html>
