@@ -433,6 +433,13 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:16px/1.55 va
         <div class="rows dash-skeleton" data-draw="ladder" data-source="prices" role="img" aria-label="Price per 100 ml by brand"></div>
         <p class="note">Ranges run from promo to regular price where both were seen. Live check on Carrefour Egypt and Amazon.eg, 3 Dec 2026; other rows are retailer snapshots from 2025-26.</p>
       </div>
+      <div class="card" id="official" data-only="Cosmetics" style="margin-top:var(--cds-gap-lg)">
+        <h3 style="font-size:20px;margin-bottom:4px">Our official prices on pcosmetics.net</h3>
+        <p class="sub" style="margin-bottom:12px">Read from MPG's own online shop on 7 Dec 2026 and compared with the shop prices above.</p>
+        <div class="chips" data-draw="offsum" data-source="offsum" style="margin-bottom:14px"></div>
+        <div class="rows dash-skeleton" data-draw="offvs" data-source="offvs"></div>
+        <details style="margin-top:14px"><summary>Full price list from pcosmetics.net</summary><div class="scroll"><table data-source="official" data-row-key="product"><thead><tr><th data-field="brand">Brand</th><th data-field="product">Product</th><th data-field="price_egp">EGP</th><th data-field="regular_egp">Regular</th><th data-field="discount_pct">Off</th><th data-field="egp_per_100">Per 100</th><th data-field="kind">Type</th><th data-field="in_stock">In stock</th></tr></thead><tbody data-draw="offtable"></tbody></table></div></details>
+      </div>
       <details id="all-prices">
         <summary>Show every product tracked (table)</summary>
         <div class="scroll"><table data-source="prices" data-row-key="brand,sku">
@@ -727,6 +734,45 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:16px/1.55 va
     }));
   });
 
+  dash.calc('offsum', {
+    title: 'pcosmetics.net headline counts',
+    description: 'Counts from the official price list: all products, single items, items on sale and items out of stock.',
+    inputs: ['official'],
+    fn: (official) => [{products: official.length, singles: official.filter((r) => r.kind === 'Single').length, on_sale: official.filter((r) => r.on_sale === 'Yes').length, out_of_stock: official.filter((r) => r.in_stock === 'No').length}]
+  });
+  dash.draw('offsum', (el) => {
+    const d = dash.data('offsum');
+    if (d.status !== 'ok' || !d.data || !d.data[0]) { el.replaceChildren(); return; }
+    const r = d.data[0];
+    el.replaceChildren(...[['products', ' products listed'], ['on_sale', ' on sale now'], ['out_of_stock', ' out of stock']].map(([k, lab]) => {
+      const c = h('span', 'chip' + (k === 'out_of_stock' ? ' hi' : k === 'on_sale' ? ' op' : '')); const b = h('b', null, String(r[k])); b.dataset.source = 'offsum'; b.dataset.field = k; b.dataset.row = '0'; c.append(b, document.createTextNode(lab)); return c;
+    }));
+  });
+  dash.draw('offvs', (el) => {
+    const d = dash.data('offvs');
+    if (wait(el, d)) return;
+    el.replaceChildren(...d.data.map((r) => {
+      const row = h('div', 'lrow own'); row.style.gridTemplateColumns = 'minmax(0,1.4fr) minmax(0,1fr) auto';
+      const nm = h('div', 'nm'); const ph = S.photoFor(r.brand); if (ph) nm.append(S.img(ph, r.brand, 'thumb')); nm.append(h('span', null, r.product)); nm.title = r.product;
+      const v = h('div', 'val'); v.style.textAlign = 'left'; v.style.whiteSpace = 'normal';
+      const o = h('b', null, 'EGP ' + r.official_egp); o.dataset.source = 'offvs'; o.dataset.field = 'official_egp'; o.dataset.where = 'product=' + enc(r.product);
+      v.append(h('span', 'lbl', 'Our site '), o, h('span', 'lbl', (+r.official_regular_egp > +r.official_egp ? ' (was ' + r.official_regular_egp + ')' : '') + ' · shops ' + (r.shop_low_egp === r.shop_high_egp ? r.shop_low_egp : r.shop_low_egp + '–' + r.shop_high_egp)));
+      const cls = /cheaper/.test(r.reading) ? 'chip hi' : /dearer/.test(r.reading) ? 'chip op' : 'chip';
+      const c = h('span', cls, r.reading); c.dataset.source = 'offvs'; c.dataset.field = 'reading'; c.dataset.where = 'product=' + enc(r.product);
+      row.append(nm, v, c); return row;
+    }));
+  });
+  dash.draw('offtable', (el) => {
+    const d = dash.data('official');
+    if (wait(el, d)) return;
+    el.replaceChildren(...d.data.map((r) => {
+      const tr = h('tr'); tr.dataset.key = enc(r.product);
+      const st = h('td', null, r.in_stock); if (r.in_stock === 'No') st.style.color = 'var(--color-bad)';
+      tr.append(h('td', 'own-t', r.brand), h('td', null, r.product), h('td', 'n', r.price_egp), h('td', 'n', r.regular_egp), h('td', 'n', +r.discount_pct ? r.discount_pct + '%' : ''), h('td', 'n', r.egp_per_100 || ''), h('td', null, r.kind), st);
+      return tr;
+    }));
+  });
+
   dash.draw('h2h', (el) => {
     const d = dash.data('matchups');
     if (wait(el, d)) return;
@@ -983,7 +1029,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font:16px/1.55 va
 <script>
 {
   const S = window.mpgS;
-  const ALL = ['shelf-c', 'shelf-h', 'dk-cheap', 'dk-rivals', 'dk-comp', 'dk-own', 'rivals', 'h2h', 'spendchart', 'spendtable', 'playbook', 'index', 'toplist', 'tiles', 'market', 'catsel', 'ladder', 'ptable', 'socialbars', 'socialown', 'activity', 'designtable', 'gulfsel', 'gulfbars', 'insights'];
+  const ALL = ['shelf-c', 'shelf-h', 'dk-cheap', 'dk-rivals', 'dk-comp', 'dk-own', 'rivals', 'h2h', 'spendchart', 'spendtable', 'playbook', 'offsum', 'offvs', 'offtable', 'index', 'toplist', 'tiles', 'market', 'catsel', 'ladder', 'ptable', 'socialbars', 'socialown', 'activity', 'designtable', 'gulfsel', 'gulfbars', 'insights'];
   const SECS = ['overview', 'rivals', 'h2h', 'prices', 'social', 'design', 'playbook', 'gulf', 'market', 'actions'];
   const slug = (dv) => dv === 'Cosmetics' ? 'cosmetics' : 'detergents';
   const home = document.getElementById('home'), dv = document.getElementById('dv');

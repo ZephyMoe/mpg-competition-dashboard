@@ -3,7 +3,8 @@
   const SOURCES = {
     prices: 'data/prices.csv', social: 'data/social.csv', activity: 'data/activity.csv', gulf: 'data/gulf.csv',
     insights: 'data/insights.csv', market: 'data/market.csv', design: 'data/design.csv', rivals: 'data/rivals.csv',
-    matchups: 'data/matchups.csv', photos: 'data/photos.csv', playbook: 'data/playbook.csv', spend: 'data/spend.csv'
+    matchups: 'data/matchups.csv', photos: 'data/photos.csv', playbook: 'data/playbook.csv', spend: 'data/spend.csv',
+    official: 'data/official.csv', offvs: 'data/official_vs_shop.csv'
   };
   const store = {};      // id -> {status, data}
   const calcs = {};      // id -> {inputs, fn}

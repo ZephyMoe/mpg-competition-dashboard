@@ -1,0 +1,236 @@
+brand,product,size,price_egp,regular_egp,on_sale,discount_pct,egp_per_100,kind,category,in_stock,sku,url
+Glysolid,Glysolid Lotion - Classic - 200ml,200 ml,125,125,No,0,62.5,Single,Body Lotion,Yes,40330001,https://pcosmetics.net/product/glysolid-lotion-classic-200ml/
+Glysolid,Glysolid Lotion - Classic - 500ml,500 ml,250,250,No,0,50.0,Single,Body Lotion,Yes,40330011,https://pcosmetics.net/product/glysolid-lotion-classic-500ml/
+Glysolid,Glysolid Lotion - Musk - 200ml,200 ml,125,125,No,0,62.5,Single,Body Lotion,Yes,40330003,https://pcosmetics.net/product/glysolid-lotion-musk-200ml/
+Glysolid,Glysolid Lotion - Musk - 500ml,500 ml,250,250,No,0,50.0,Single,Body Lotion,Yes,40330013,https://pcosmetics.net/product/glysolid-lotion-musk-500ml/
+Glysolid,Glysolid Lotion - Sensitive - 200ml,200 ml,125,125,No,0,62.5,Single,Body Lotion,Yes,40330002,https://pcosmetics.net/product/glysolid-lotion-sensitive-200ml/
+Glysolid,Glysolid Lotion - Sensitive - 500ml,500 ml,250,250,No,0,50.0,Single,Body Lotion,Yes,40330012,https://pcosmetics.net/product/glysolid-lotion-sensitive-500ml/
+Glysolid,Glysolid Intense Cream - 125ml,125 ml,106,125,Yes,15,84.8,Single,Intense Cream,No,40300004,https://pcosmetics.net/product/glysolid-intense-cream-125ml/
+Glysolid,Glysolid Intense Cream - 20ml,20 ml,30,30,No,0,150.0,Single,Intense Cream,Yes,40300001,https://pcosmetics.net/product/glysolid-intense-cream-20ml/
+Glysolid,Glysolid Intense Cream - 250ml,250 ml,230,230,No,0,92.0,Single,Intense Cream,Yes,40300005,https://pcosmetics.net/product/glysolid-intense-cream-250ml/
+Glysolid,Glysolid Intense Cream - 40ml,40 ml,50,50,No,0,125.0,Single,Intense Cream,Yes,40300002,https://pcosmetics.net/product/glysolid-intense-cream-40ml/
+Glysolid,Glysolid Intense Cream - 80ml,80 ml,95,95,No,0,118.8,Single,Intense Cream,Yes,40300003,https://pcosmetics.net/product/glysolid-intense-cream-80ml/
+Glysolid,Glysolid Shower - Classic,,72,85,Yes,15,,Single,Shower Gel,Yes,40320001,https://pcosmetics.net/product/glysolid-shower-classic/
+Glysolid,Glysolid Shower - Milk & Honey,,72,85,Yes,15,,Single,Shower Gel,Yes,40320004,https://pcosmetics.net/product/glysolid-shower-milk-honey/
+Glysolid,Glysolid Shower - Musk,,72,85,Yes,15,,Single,Shower Gel,Yes,40320002,https://pcosmetics.net/product/glysolid-shower-musk/
+Glysolid,Glysolid Shower - Olive Balm,,72,85,Yes,15,,Single,Shower Gel,Yes,40320003,https://pcosmetics.net/product/glysolid-shower-olive-balm/
+Glysolid,Glysolid Shower - Wild Rose Milk,,72,85,Yes,15,,Single,Shower Gel,Yes,40320005,https://pcosmetics.net/product/glysolid-shower-wild-rose-milk/
+Glysolid,Glysolid Soft Cream - 100ml,100 ml,64,75,Yes,15,64.0,Single,Soft Cream,Yes,40310002,https://pcosmetics.net/product/glysolid-soft-cream-100ml/
+Glysolid,Glysolid Soft Cream - 200ml,200 ml,115,135,Yes,15,57.5,Single,Soft Cream,Yes,40310003,https://pcosmetics.net/product/glysolid-soft-cream-200ml/
+Glysolid,Glysolid Soft Cream - 20ml,20 ml,22,22,No,0,110.0,Single,Soft Cream,Yes,40310017,https://pcosmetics.net/product/glysolid-soft-cream-20ml/
+Glysolid,Glysolid Soft Cream - 50ml,50 ml,37,43,Yes,14,74.0,Single,Soft Cream,Yes,40310015,https://pcosmetics.net/product/glysolid-soft-cream-50ml/
+Care & More,Care & More body lotion with Mixed berries,,90,90,No,0,,Single,Body Lotion,No,41813004,https://pcosmetics.net/product/care-more-body-lotion-with-mixed-berries/
+Care & More,Care & More body lotion with coconut,,90,90,No,0,,Single,Body Lotion,No,41813001,https://pcosmetics.net/product/care-more-body-lotion-with-coconut/
+Care & More,Care & More body lotion with strawberry,,90,90,No,0,,Single,Body Lotion,Yes,41813002,https://pcosmetics.net/product/care-more-body-lotion-with-strawberry/
+Care & More,Care & More body lotion with tropical,,90,90,No,0,,Single,Body Lotion,Yes,41813003,https://pcosmetics.net/product/care-more-body-lotion-with-tropical/
+Care & More,Care & More Deo Stick Cool Essential - 50ml,50 ml,110,110,No,0,220.0,Single,Deodorants & Fragrance,Yes,41818003,https://pcosmetics.net/product/care-more-deo-stick-cool-essential-50ml/
+Care & More,Care & More Deo Stick Floral Touch - 50ml,50 ml,110,110,No,0,220.0,Single,Deodorants & Fragrance,Yes,41818001,https://pcosmetics.net/product/care-more-deo-stick-floral-touch-50ml/
+Care & More,Care & More Deo Stick Fresh Lily - 50ml,50 ml,110,110,No,0,220.0,Single,Deodorants & Fragrance,No,41818002,https://pcosmetics.net/product/care-more-deo-stick-fresh-lily-50ml/
+Care & More,Care & More Roll on Cool Essential - 50ml,50 ml,60,60,No,0,120.0,Single,Deodorants & Fragrance,Yes,41819003,https://pcosmetics.net/product/care-more-roll-on-cool-essential-50ml/
+Care & More,Care & More Roll on Floral Touch - 50ml,50 ml,60,60,No,0,120.0,Single,Deodorants & Fragrance,Yes,41819001,https://pcosmetics.net/product/care-more-roll-on-floral-touch-50ml/
+Care & More,Care & More Roll on Fresh Lily - 50ml,50 ml,60,60,No,0,120.0,Single,Deodorants & Fragrance,Yes,41819002,https://pcosmetics.net/product/care-more-roll-on-fresh-lily-50ml/
+Care & More,Care & More Facial Wash For Dry & Normal Skin - 150ml,150 ml,80,80,No,0,53.3,Single,Facial Cleanser,Yes,41814001,https://pcosmetics.net/product/care-more-facial-wash-for-dry-normal-skin-150ml/
+Care & More,Care & More Facial Wash For oily Skin - Aloe vera - 150ml,150 ml,80,80,No,0,53.3,Single,Facial Cleanser,Yes,41814002,https://pcosmetics.net/product/caremore-facial-wash-for-oily-skin-aloe-vera-150ml/
+Care & More,Care & More Facial Toner For Dry & Normal Skin - Rose Water - 150ml,150 ml,90,90,No,0,60.0,Single,Facial Toner,Yes,41816001,https://pcosmetics.net/product/care-more-facial-toner-for-dry-normal-skin-rose-water-150ml/
+Care & More,Care & More Facial Toner For Oily Skin - Aloe vera - 150 ml,150 ml,90,90,No,0,60.0,Single,Facial Toner,No,41816002,https://pcosmetics.net/product/care-more-facial-toner-for-oily-skin-aloe-vera-150-ml/
+Care & More,Care & More Foot Cream - 100ml,100 ml,85,85,No,0,85.0,Single,Foot Cream,Yes,41817001,https://pcosmetics.net/product/care-more-foot-cream-100ml/
+Care & More,Care & More Foot Scrub - 100ml,100 ml,85,85,No,0,85.0,Single,Foot Scrub,Yes,41817002,https://pcosmetics.net/product/care-more-foot-scrub-100ml/
+Care & More,Care & More Hand Cream - Dark Kiss - 50ml,50 ml,60,60,No,0,120.0,Single,Hand Cream,Yes,41815001,https://pcosmetics.net/product/care-more-hand-cream-dark-kiss-50ml/
+Care & More,Care & More Hand Cream - Fairy Tale - 50ml,50 ml,60,60,No,0,120.0,Single,Hand Cream,Yes,41815004,https://pcosmetics.net/product/care-more-hand-cream-fairy-tale-50ml/
+Care & More,Care & More Hand Cream - Secret Touch - 50ml,50 ml,60,60,No,0,120.0,Single,Hand Cream,Yes,41815002,https://pcosmetics.net/product/care-more-hand-cream-secret-touch-50ml/
+Care & More,Care & More Hand Cream - Soul Beauty - 50ml,50 ml,60,60,No,0,120.0,Single,Hand Cream,Yes,41815003,https://pcosmetics.net/product/care-more-hand-cream-soul-beauty-50ml/
+Care & More,Care & More Liquid Hand Soap - Berries Burst - 350ml,350 ml,55,55,No,0,15.7,Single,Hand Soap,Yes,41891004,https://pcosmetics.net/product/care-more-liquid-hand-soap-berries-burst-350ml/
+Care & More,Care & More Liquid Hand Soap - Berries Burst - 520ml,520 ml,65,65,No,0,12.5,Single,Hand Soap,Yes,41891001,https://pcosmetics.net/product/care-more-liquid-hand-soap-berries-burst-520ml/
+Care & More,Care & More Liquid Hand Soap - Coconut - 350ml,350 ml,55,55,No,0,15.7,Single,Hand Soap,Yes,41891007,https://pcosmetics.net/product/care-more-liquid-hand-soap-coconut-350ml/
+Care & More,Care & More Liquid Hand Soap - Coconut - 520ml,520 ml,65,65,No,0,12.5,Single,Hand Soap,No,41891002,https://pcosmetics.net/product/care-more-liquid-hand-soap-coconut-520ml/
+Care & More,Care & More Liquid Hand Soap - Honey & Milk - 350ml,350 ml,55,55,No,0,15.7,Single,Hand Soap,Yes,41891008,https://pcosmetics.net/product/care-more-liquid-hand-soap-honey-milk-350ml/
+Care & More,Care & More Liquid Hand Soap - Lemon with Mint - 350ml,350 ml,55,55,No,0,15.7,Single,Hand Soap,Yes,41891006,https://pcosmetics.net/product/care-more-liquid-hand-soap-lemon-with-mint-350ml/
+Care & More,Care & More Liquid Hand Soap - Oud - 350ml,350 ml,55,55,No,0,15.7,Single,Hand Soap,Yes,41891009,https://pcosmetics.net/product/care-more-liquid-hand-soap-oud-350ml/
+Care & More,Care & More Liquid Hand Soap - Oud - 520ml,520 ml,65,65,No,0,12.5,Single,Hand Soap,Yes,41891003,https://pcosmetics.net/product/care-more-liquid-hand-soap-oud-520ml/
+Care & More,Care & More Liquid Hand Soap - Vanilla,,55,55,No,0,,Single,Hand Soap,Yes,41891005,https://pcosmetics.net/product/care-more-liquid-hand-soap-vanilla/
+Care & More,Care & More Lip Balm - Coconut - 4gm,4 g,40,40,No,0,1000.0,Single,Lip Care,No,41850006,https://pcosmetics.net/product/care-more-lip-balm-coconut-4gm/
+Care & More,Care & More Lip Balm - Original - 4gm,4 g,40,40,No,0,1000.0,Single,Lip Care,Yes,41850009,https://pcosmetics.net/product/care-more-lip-balm-original-4gm/
+Care & More,Care & More Lip Balm - Rose - 4gm,4 g,40,40,No,0,1000.0,Single,Lip Care,No,41850008,https://pcosmetics.net/product/care-more-lip-balm-rose-4gm/
+Care & More,Care & More Lip Balm - Strawberry - 4gm,4 g,40,40,No,0,1000.0,Single,Lip Care,No,41850007,https://pcosmetics.net/product/care-more-lip-balm-strawberry-4gm/
+Care & More,Care & More Lip Butter - Coconut - 20ml,20 ml,80,80,No,0,400.0,Single,Lip Care,Yes,41851001,https://pcosmetics.net/product/care-more-lip-butter-coconut-20ml/
+Care & More,Care & More Lip Butter - Original - 20ml,20 ml,80,80,No,0,400.0,Single,Lip Care,Yes,41851004,https://pcosmetics.net/product/care-more-lip-butter-original-20ml/
+Care & More,Care & More Lip Butter - Rose - 20ml,20 ml,80,80,No,0,400.0,Single,Lip Care,Yes,41851003,https://pcosmetics.net/product/care-more-lip-butter-rose-20ml/
+Care & More,Care & More Lip Butter - Strawberry - 20ml,20 ml,80,80,No,0,400.0,Single,Lip Care,Yes,41851002,https://pcosmetics.net/product/care-more-lip-butter-strawberry-20ml/
+Care & More,Care & More Nail Polish Remover - Apricot -125ml,125 ml,75,75,No,0,60.0,Single,Nails,Yes,41811003,https://pcosmetics.net/product/care-more-nail-polish-remover-apricot-125ml/
+Care & More,Care & More Nail Polish Remover - Original -125ml,125 ml,75,75,No,0,60.0,Single,Nails,Yes,41811002,https://pcosmetics.net/product/care-more-nail-polish-remover-original-125ml/
+Care & More,Care & More Nail Polish Remover - Strawberry -125ml,125 ml,75,75,No,0,60.0,Single,Nails,Yes,41811001,https://pcosmetics.net/product/care-more-nail-polish-remover-strawberry-125ml/
+Care & More,Care & More Jelly Moisturizing - Coconut - 100ml,100 ml,65,65,No,0,65.0,Single,Petroleum Jelly,Yes,41812005,https://pcosmetics.net/product/care-more-jelly-moisturizing-coconut-100ml/
+Care & More,Care & More Jelly Moisturizing - Coconut - 50ml,50 ml,35,35,No,0,70.0,Single,Petroleum Jelly,No,41812002,https://pcosmetics.net/product/care-more-jelly-moisturizing-coconut-50ml/
+Care & More,Care & More Jelly Moisturizing - Original - 100ml,100 ml,65,65,No,0,65.0,Single,Petroleum Jelly,Yes,41812004,https://pcosmetics.net/product/care-more-jelly-moisturizing-original-100ml/
+Care & More,Care & More Jelly Moisturizing - Original - 50ml,50 ml,35,35,No,0,70.0,Single,Petroleum Jelly,Yes,41812001,https://pcosmetics.net/product/care-more-jelly-moisturizing-original-50ml/
+Care & More,Care & More Jelly Moisturizing - Strawberry - 100ml,100 ml,65,65,No,0,65.0,Single,Petroleum Jelly,Yes,41812006,https://pcosmetics.net/product/care-more-jelly-moisturizing-strawberry-100ml/
+Care & More,Care & More Jelly Moisturizing - Strawberry - 50ml,50 ml,35,35,No,0,70.0,Single,Petroleum Jelly,No,41812003,https://pcosmetics.net/product/care-more-jelly-moisturizing-strawberry-50ml/
+Care & More,Care & More Micellar Shower Gel - Lavender - 500ml,500 ml,75,75,No,0,15.0,Single,Shower Gel,No,41890014,https://pcosmetics.net/product/care-more-micellar-shower-gel-lavender-500ml/
+Care & More,Care & More Micellar Shower Gel - Raspberry & Rose Water - 500ml,500 ml,75,75,No,0,15.0,Single,Shower Gel,No,41890016,https://pcosmetics.net/product/care-more-micellar-shower-gel-raspberry-rose-water-500ml/
+Care & More,Care & More Micellar Shower Gel - Velvet Touch - 500ml,500 ml,75,75,No,0,15.0,Single,Shower Gel,No,41890015,https://pcosmetics.net/product/care-more-micellar-shower-gel-velvet-touch-500ml/
+Care & More,Care & More Micellar Shower Gel - Watermelon & Aloe Vera - 500ml,500 ml,75,75,No,0,15.0,Single,Shower Gel,No,41890013,https://pcosmetics.net/product/care-more-micellar-shower-gel-watermelon-aloe-vera-500ml/
+Care & More,Care & More Glycerin - Original - Dry Skin - 125 ml,125 ml,100,100,No,0,80.0,Single,Soft Cream,Yes,41880016,https://pcosmetics.net/product/care-more-glycerin-original-dry-skin-125ml/
+Care & More,Care & More Glycerin - Original - Dry Skin - 250ml,250 ml,175,175,No,0,70.0,Single,Soft Cream,Yes,41880017,https://pcosmetics.net/product/care-more-glycerin-original-dry-skin-250ml/
+Care & More,Care & More Glycerin - Original - Dry Skin - 75ml,75 ml,60,60,No,0,80.0,Single,Soft Cream,Yes,41870004,https://pcosmetics.net/product/care-more-glycerin-original-dry-skin-75ml/
+Care & More,Care & More Soft Cream Glycerin - Coconut - 125 ml,125 ml,100,100,No,0,80.0,Single,Soft Cream,Yes,41880008,https://pcosmetics.net/product/care-more-soft-cream-glycerin-coconut-125-ml/
+Care & More,Care & More Soft Cream Glycerin - Coconut - 250ml,250 ml,175,175,No,0,70.0,Single,Soft Cream,Yes,41880018,https://pcosmetics.net/product/care-more-soft-cream-glycerin-coconut-250ml/
+Care & More,Care & More Soft Cream Glycerin - Coconut - 75 ml,75 ml,60,60,No,0,80.0,Single,Soft Cream,No,41880004,https://pcosmetics.net/product/care-more-soft-cream-glycerin-coconut-75ml/
+Care & More,Care & More Soft Cream Glycerin - Mixed Berries - 75 ml,75 ml,60,60,No,0,80.0,Single,Soft Cream,No,41880005,https://pcosmetics.net/product/care-more-soft-cream-glycerin-mixed-berries-75-ml/
+Care & More,Care & More Soft Cream Glycerin - Strawberry - 125 ml,125 ml,100,100,No,0,80.0,Single,Soft Cream,No,41880007,https://pcosmetics.net/product/care-more-soft-cream-glycerin-strawberry-125-ml/
+Care & More,Care & More Soft Cream Glycerin - Strawberry - 250ml,250 ml,175,175,No,0,70.0,Single,Soft Cream,Yes,41880020,https://pcosmetics.net/product/care-more-soft-cream-glycerin-strawberry-250ml/
+Care & More,Care & More Soft Cream Glycerin - Strawberry - 75 ml,75 ml,60,60,No,0,80.0,Single,Soft Cream,Yes,41880003,https://pcosmetics.net/product/care-more-soft-cream-glycerin-strawberry-75ml/
+Care & More,Care & More Soft Cream Glycerin - Tropical - 75 ml,75 ml,60,60,No,0,80.0,Single,Soft Cream,Yes,41880006,https://pcosmetics.net/product/care-more-soft-cream-glycerin-tropical-75-ml/
+Care & More,Care & More Soft Cream Glycerin - Vanilia & Cookies - 125 ml,125 ml,100,100,No,0,80.0,Single,Soft Cream,Yes,41880009,https://pcosmetics.net/product/care-more-soft-cream-glycerin-vanilia-cookies-125-ml/
+Care & More,Care & More Soft Cream Glycerin - Vanilia & Cookies - 250ml,250 ml,175,175,No,0,70.0,Single,Soft Cream,Yes,41880019,https://pcosmetics.net/product/care-more-soft-cream-glycerin-vanilia-cookies-250ml/
+Care & More,Care & More Soft Cream Glycerin - Vanilia & Cookies - 75 ml,75 ml,60,60,No,0,80.0,Single,Soft Cream,Yes,41880002,https://pcosmetics.net/product/care-more-soft-cream-glycerin-vanilia-cookies-75-ml/
+Kamill,Kamill Hand Cream - Classic - 75 ml,75 ml,90,90,No,0,120.0,Single,,Yes,40440002,https://pcosmetics.net/product/kamill-hand-cream-classic-75-ml/
+Kamill,Kamill Hand Cream - Sensitive - 75 ml,75 ml,90,90,No,0,120.0,Single,,Yes,40440001,https://pcosmetics.net/product/kamill-hand-cream-sensitive-75-ml/
+Kamill,Kamill Cream Glycerin - Classic - 100 ml,100 ml,75,75,No,0,75.0,Single,Hand Cream,Yes,40430002,https://pcosmetics.net/product/kamill-cream-glycerin-classic-100-ml/
+Kamill,Kamill Cream Glycerin - Classic - 50ml,50 ml,43,43,No,0,86.0,Single,Hand Cream,Yes,40430001,https://pcosmetics.net/product/kamill-cream-glycerin-classic-50ml/
+Kamill,Kamill Cream Glycerin - Sensitive - 50ml,50 ml,43,43,No,0,86.0,Single,Hand Cream,Yes,40430005,https://pcosmetics.net/product/kamill-cream-glycerin-sensitive-50ml-2/
+Kamill,Kamill Cream Glycerin - Sensitive -100ml,100 ml,75,75,No,0,75.0,Single,Hand Cream,Yes,40430006,https://pcosmetics.net/product/kamill-cream-glycerin-sensitive-100ml/
+Kamill,Kamill Liquid Hand Soap - Classic - 500ml,500 ml,80,80,No,0,16.0,Single,Hand Soap,Yes,40420001,https://pcosmetics.net/product/kamill-liquid-hand-soap-classic-500ml/
+Kamill,Kamill Liquid Hand Soap - Fresh - 500ml,500 ml,80,80,No,0,16.0,Single,Hand Soap,Yes,40420003,https://pcosmetics.net/product/kamill-liquid-hand-soap-fresh-500ml/
+Kamill,Kamill Liquid Hand Soap - Sensitive - 500ml,500 ml,80,80,No,0,16.0,Single,Hand Soap,Yes,40420002,https://pcosmetics.net/product/kamill-liquid-hand-soap-sensitive-500ml/
+Man Zone,Man Zone Roll On Energy Boost 72 Hrs. Protection - 50 ml,50 ml,55,65,Yes,15,110.0,Single,Deodorants & Fragrance,Yes,41550001,https://pcosmetics.net/product/man-zone-roll-on-energy-boost-72-hrs-protection-50-ml/
+Man Zone,Man Zone Roll On Hydro Boost 72 Hrs. Protection - 50 ml,50 ml,55,65,Yes,15,110.0,Single,Deodorants & Fragrance,Yes,41550002,https://pcosmetics.net/product/man-zone-roll-on-hydro-boost-72-hrs-protection-50-ml/
+Man Zone,Man Zone Roll On Power Boost 72 Hrs. Protection - 50 ml,50 ml,55,65,Yes,15,110.0,Single,Deodorants & Fragrance,Yes,41550003,https://pcosmetics.net/product/man-zone-roll-on-power-boost-72-hrs-protection-50-ml/
+Man Zone,MAN ZONE Fiber Gel - Steel Effect - 125ml,125 ml,60,60,No,0,48.0,Single,Hair Care & Styling,Yes,41500018,https://pcosmetics.net/product/man-zone-fiber-gel-steel-effect-125ml/
+Man Zone,MAN ZONE Fiber Gel - Steel Effect - 175ml,175 ml,64,75,Yes,15,36.6,Single,Hair Care & Styling,Yes,41500001,https://pcosmetics.net/product/man-zone-fiber-gel-steel-effect-175ml/
+Man Zone,MAN ZONE Fiber Gel - Wet Effect - 125ml,125 ml,60,60,No,0,48.0,Single,Hair Care & Styling,Yes,41500019,https://pcosmetics.net/product/man-zone-fiber-gel-wet-effect-125ml/
+Man Zone,MAN ZONE Fiber Gel - Wet Effect - 175ml,175 ml,64,75,Yes,15,36.6,Single,Hair Care & Styling,No,41500002,https://pcosmetics.net/product/man-zone-fiber-gel-wet-effect-175ml/
+Man Zone,MAN ZONE Fiber Gel Wax - Extra Hold - 125ml,125 ml,60,70,Yes,14,48.0,Single,Hair Care & Styling,Yes,41500023,https://pcosmetics.net/product/man-zone-fiber-gel-wax-extra-hold-125ml/
+Man Zone,MAN ZONE Fiber Gel Wax - Extra Shine - 125ml,125 ml,60,70,Yes,14,48.0,Single,Hair Care & Styling,No,41500024,https://pcosmetics.net/product/man-zone-fiber-gel-wax-extra-shine-125ml/
+Man Zone,MAN ZONE Invisible Fiber Gel - Extra Strong Hold - 175ml,175 ml,64,75,Yes,15,36.6,Single,Hair Care & Styling,Yes,41500029,https://pcosmetics.net/product/man-zone-invisible-fiber-gel-extra-strong-hold-175ml/
+Man Zone,MAN ZONE Invisible Fiber Gel - Max Hold - 175ml,175 ml,64,75,Yes,15,36.6,Single,Hair Care & Styling,Yes,41500025,https://pcosmetics.net/product/man-zone-invisible-fiber-gel-max-hold-175ml/
+Man Zone,MAN ZONE Invisible Fiber Gel - Strong Hold - 175ml,175 ml,64,75,Yes,15,36.6,Single,Hair Care & Styling,Yes,41500026,https://pcosmetics.net/product/man-zone-invisible-fiber-gel-strong-hold/
+Man Zone,MAN ZONE Shaping Wax 100ml,100 ml,150,150,No,0,150.0,Single,Hair Care & Styling,Yes,41520002,https://pcosmetics.net/product/man-zone-shaping-wax-100-ml/
+Man Zone,MAN ZONE Styling Wax - 100ml,100 ml,150,150,No,0,150.0,Single,Hair Care & Styling,Yes,41520001,https://pcosmetics.net/product/man-zone-styling-wax-100-ml/
+Man Zone,Man Zone Fiber Classic Pomade - 100 ml,100 ml,160,160,No,0,160.0,Single,Hair Care & Styling,Yes,41500027,https://pcosmetics.net/product/man-zone-fiber-classic-pomade-100-ml/
+Man Zone,Man Zone Fiber Control Pomade - 100 ml,100 ml,160,160,No,0,160.0,Single,Hair Care & Styling,Yes,41500028,https://pcosmetics.net/product/man-zone-fiber-control-pomade-100-ml/
+Man Zone,Man Zone Fiber Matte Paste - 100 ml,100 ml,160,160,No,0,160.0,Single,Hair Care & Styling,Yes,41500021,https://pcosmetics.net/product/man-zone-fiber-matte-paste-100-ml/
+Man Zone,Man Zone Fiber Molding Paste - 100 ml,100 ml,160,160,No,0,160.0,Single,Hair Care & Styling,Yes,41500022,https://pcosmetics.net/product/man-zone-fiber-molding-paste-100-ml/
+Man Zone,Man Zone Hair Styling Volumizing Styling Cream - 125 ml,125 ml,85,85,No,0,68.0,Single,Hair Care & Styling,Yes,41500031,https://pcosmetics.net/product/man-zone-hair-styling-volumizing-styling-cream-125-ml/
+Man Zone,MAN ZONE Fiber Clay Wax - Matte Effect - 125ml,125 ml,72,85,Yes,15,57.6,Single,Hair Clay,Yes,41500010,https://pcosmetics.net/product/man-zone-fiber-clay-wax-matte-effect-125ml/
+Man Zone,"Man Zone Shower Gel 3 in 1 Hair, Face, & Body Wash Energy Boost - 250 ml",250 ml,85,100,Yes,15,34.0,Single,Shower Gel,Yes,41510004,https://pcosmetics.net/product/manzone-shower-gel-3-in-1-hair-face-body-wash-energy-boost-250-ml/
+Man Zone,"Man Zone Shower Gel 3 in 1 Hair, Face, & Body Wash Hydro Boost - 250 ml",250 ml,85,100,Yes,15,34.0,Single,Shower Gel,Yes,41510005,https://pcosmetics.net/product/man-zone-shower-gel-3-in-1-hair-face-body-wash-hydro-boost-250-ml/
+Man Zone,"Man Zone Shower Gel 3 in 1 Hair, Face, & Body Wash Power Boost - 250 ml",250 ml,85,100,Yes,15,34.0,Single,Shower Gel,Yes,41510006,https://pcosmetics.net/product/man-zone-shower-gel-3-in-1-hair-face-body-wash-power-boost-250-ml/
+Man Zone,Manzone Energy Boost,,132,165,Yes,20,,Bundle/offer,Discounted Bundles,Yes,41550004,https://pcosmetics.net/product/manzone-energy-boost/
+Man Zone,Manzone Hydro Boost,,132,165,Yes,20,,Bundle/offer,Discounted Bundles,No,41550005,https://pcosmetics.net/product/manzone-hydro-boost/
+Man Zone,Manzone Power Boost,,132,165,Yes,20,,Bundle/offer,Discounted Bundles,Yes,41550006,https://pcosmetics.net/product/manzone-power-boost/
+Shave Code,SHAVECODE After Shave - Balm - 175ml,175 ml,85,100,Yes,15,48.6,Single,Shaving & Grooming,Yes,40510001,https://pcosmetics.net/product/shavecode-after-shave-balm-175ml/
+Shave Code,SHAVECODE After Shave - Fluid Gel - 175ml,175 ml,85,100,Yes,15,48.6,Single,Shaving & Grooming,Yes,40510002,https://pcosmetics.net/product/shavecode-after-shave-fluid-gel-175ml/
+Shave Code,SHAVECODE After Shave - Lotion - 175ml,175 ml,85,100,Yes,15,48.6,Single,Shaving & Grooming,Yes,40510010,https://pcosmetics.net/product/shavecode-after-shave-lotion-175ml/
+Shave Code,SHAVECODE Shaving Cream - All Skin Types (Charcoal) 40ml,40 ml,30,30,No,0,75.0,Single,Shaving Products,Yes,40530007,https://pcosmetics.net/product/shavecode-shaving-cream-all-skin-types-charcoal-40ml/
+Shave Code,SHAVECODE Shaving Cream - Normal Skin - Menthol - 40ml,40 ml,30,30,No,0,75.0,Single,Shaving Products,Yes,40530001,https://pcosmetics.net/product/shavecode-shaving-cream-normal-skin-menthol-40ml/
+Shave Code,SHAVECODE Shaving Cream - Normal Skin - Menthol - 90ml,90 ml,47,55,Yes,15,52.2,Single,Shaving Products,Yes,40530002,https://pcosmetics.net/product/shavecode-shaving-cream-normal-skin-menthol-90ml/
+Shave Code,SHAVECODE Shaving Cream - Sensitive Skin - Aloe Vera - 90ml,90 ml,47,55,Yes,15,52.2,Single,Shaving Products,Yes,40530003,https://pcosmetics.net/product/shavecode-shaving-cream-sensitive-skin-aloe-vera-90ml/
+Shave Code,SHAVECODE Shaving Foam - All Skin Types - Charcoal - 200ml,200 ml,200,200,No,0,100.0,Single,Shaving Products,Yes,40540002,https://pcosmetics.net/product/shavecode-shaving-foam-all-skin-types-charcoal-200ml/
+Shave Code,SHAVECODE Shaving Foam - Normal Skin - Menthol - 200ml,200 ml,200,200,No,0,100.0,Single,Shaving Products,Yes,40540003,https://pcosmetics.net/product/shavecode-shaving-foam-normal-skin-menthol-200ml/
+Shave Code,SHAVECODE Shaving Foam - Sensitive Skin - Aloe Vera - 200ml,200 ml,200,200,No,0,100.0,Single,Shaving Products,Yes,40540001,https://pcosmetics.net/product/shavecode-shaving-foam-sensitive-skin-aloe-vera-200ml/
+Shave Code,SHAVECODE Shaving Gel - All Skin Types - Charcoal - 150ml,150 ml,85,100,Yes,15,56.7,Single,Shaving Products,Yes,40530006,https://pcosmetics.net/product/shavecode-shaving-gel-all-skin-types-charcoal-150ml/
+Shave Code,SHAVECODE Shaving Gel - Normal Skin - Menthol - 150ml,150 ml,85,100,Yes,15,56.7,Single,Shaving Products,Yes,40530004,https://pcosmetics.net/product/shavecode-shaving-gel-normal-skin-menthol-150ml/
+Shave Code,SHAVECODE Shaving Gel - Sensitive Skin - Aloe Vera -150ml,150 ml,85,100,Yes,15,56.7,Single,Shaving Products,Yes,40530005,https://pcosmetics.net/product/shavecode-shaving-gel-sensitive-skin-aloe-vera-150ml/
+Shave Code,Shave Code Promo TP (Shaving Foam Aloe Vera 200 ml + After Shave Balm Aloe Vera 175 ml),,240,300,Yes,20,,Bundle/offer,Discounted Bundles,Yes,40510022,https://pcosmetics.net/product/shave-code-promo-tp-shaving-foam-aloe-vera-200-ml-after-shave-balm-aloe-vera-175-ml/
+Shave Code,Shave Code Promo TP (Shaving Foam Charcoal 200 ml + After Shave Lotion Charcoal 175 ml),,240,300,Yes,20,,Bundle/offer,Discounted Bundles,Yes,40510016,https://pcosmetics.net/product/shave-code-promo-tp-shaving-foam-charcoal-200-ml-after-shave-lotion-charcoal-175-ml/
+Shave Code,Shave Code Promo TP (Shaving Foam Menthol 200 ml + After Shave Gel Menthol 175 ml),,240,300,Yes,20,,Bundle/offer,Discounted Bundles,Yes,40510019,https://pcosmetics.net/product/shave-code-promo-tp-shaving-foam-menthol-200-ml-after-shave-gel-menthol-175-ml/
+Trio Pro,TRIO PRO Whitening Deo Cream 5 Days - Classic (Fragrance-Free) - 40 g,40 g,60,60,No,0,150.0,Single,,Yes,43090003,https://pcosmetics.net/product/trio-pro-whitening-deo-cream-5-days-classic-fragrance-free-40-g/
+Trio Pro,TRIO PRO Whitening Deo Cream 5 Days - Lemon & Yogurt - 40 g,40 g,60,60,No,0,150.0,Single,,Yes,43090002,https://pcosmetics.net/product/trio-pro-whitening-deo-cream-5-days-lemon-yogurt-40-g/
+Trio Pro,TRIO PRO Whitening Deo Cream 5 Days - Rose - 40 g,40 g,60,60,No,0,150.0,Single,,Yes,43090004,https://pcosmetics.net/product/trio-pro-whitening-deo-cream-5-days-rose-40-g/
+Trio Pro,TRIO PRO Whitening Deo Cream 5 Days - Royal Oud - 40 g,40 g,60,60,No,0,150.0,Single,,Yes,43090001,https://pcosmetics.net/product/trio-pro-whitening-deo-cream-5-days-royal-oud-40-g/
+Trio Pro,TRIO PRO BODY PERFUME - Bella Vita,,104,130,Yes,20,,Single,Deodorants & Fragrance,Yes,43050009,https://pcosmetics.net/product/trio-pro-body-perfume-bella-vita/
+Trio Pro,TRIO PRO BODY PERFUME - Frosted Cupcake,,104,130,Yes,20,,Single,Deodorants & Fragrance,Yes,43050007,https://pcosmetics.net/product/trio-pro-body-perfume-frosted-cupcake/
+Trio Pro,TRIO PRO BODY PERFUME - Olympia,,104,130,Yes,20,,Single,Deodorants & Fragrance,Yes,43050008,https://pcosmetics.net/product/trio-pro-body-perfume-olympia/
+Trio Pro,TRIO PRO BODY PERFUME - Seductive,,104,130,Yes,20,,Single,Deodorants & Fragrance,Yes,43050006,https://pcosmetics.net/product/trio-pro-body-perfume-seductive/
+Trio Pro,TRIO PRO Deodorant Roll On - Cool - 50ml,50 ml,40,40,No,0,80.0,Single,Deodorants & Fragrance,Yes,42000002,https://pcosmetics.net/product/trio-pro-deodorant-roll-on-cool-50-ml/
+Trio Pro,TRIO PRO Deodorant Roll On - Cool - 75ml,75 ml,50,50,No,0,66.7,Single,Deodorants & Fragrance,Yes,43060006,https://pcosmetics.net/product/trio-pro-deodorant-roll-on-cool-75ml/
+Trio Pro,TRIO PRO Deodorant Roll On - Fresh - 50ml,50 ml,40,40,No,0,80.0,Single,Deodorants & Fragrance,Yes,42000001,https://pcosmetics.net/product/trio-pro-deodorant-roll-on-fresh-50ml/
+Trio Pro,TRIO PRO Deodorant Roll On - Fresh - 75ml,75 ml,50,50,No,0,66.7,Single,Deodorants & Fragrance,Yes,43060005,https://pcosmetics.net/product/trio-pro-deodorant-roll-on-fresh-75ml/
+Trio Pro,TRIO PRO Deodorant Roll On - Power - 50ml,50 ml,40,40,No,0,80.0,Single,Deodorants & Fragrance,Yes,42000003,https://pcosmetics.net/product/trio-pro-deodorant-roll-on-power-50ml/
+Trio Pro,TRIO PRO Deodorant Roll On - Pure - 50ml,50 ml,40,40,No,0,80.0,Single,Deodorants & Fragrance,Yes,42000006,https://pcosmetics.net/product/trio-pro-deodorant-roll-on-pure-50ml/
+Trio Pro,TRIO PRO Deodorant Roll On - Secret - 50ml,50 ml,40,40,No,0,80.0,Single,Deodorants & Fragrance,Yes,42000007,https://pcosmetics.net/product/trio-pro-deodorant-roll-on-secret-50ml/
+Trio Pro,TRIO PRO Deodorant Roll On - Secret - 75ml,75 ml,50,50,No,0,66.7,Single,Deodorants & Fragrance,Yes,43060003,https://pcosmetics.net/product/trio-pro-deodorant-roll-on-secret-75ml/
+Trio Pro,TRIO PRO Deodorant Roll On - Soft - 50ml,50 ml,40,40,No,0,80.0,Single,Deodorants & Fragrance,Yes,42000005,https://pcosmetics.net/product/trio-pro-deodorant-roll-on-soft-50ml/
+Trio Pro,TRIO PRO Deodorant Roll On - Soft - 75ml,75 ml,50,50,No,0,66.7,Single,Deodorants & Fragrance,Yes,43060004,https://pcosmetics.net/product/trio-pro-deodorant-roll-on-soft-75ml/
+Trio Pro,TRIO PRO Deodorant Roll On - Whitening Lactic - 75ml,75 ml,60,60,No,0,80.0,Single,Deodorants & Fragrance,Yes,43060002,https://pcosmetics.net/product/trio-pro-deodorant-roll-on-whitening-lactic-75ml/
+Trio Pro,TRIO PRO Deodorant Roll On - Whitening Licorice - 75ml,75 ml,60,60,No,0,80.0,Single,Deodorants & Fragrance,Yes,43060001,https://pcosmetics.net/product/trio-pro-deodorant-roll-on-whitening-licorice-75ml/
+Trio Pro,Trio pro CONDITIONER With garlic OIL Hair fall control - 500ml,500 ml,130,130,No,0,26.0,Single,Hair Care & Styling,Yes,43030001,https://pcosmetics.net/product/trio-pro-conditioner-with-garlic-oil-hair-fall-control-500ml/
+Trio Pro,Trio pro conditioner with mixed oils - 500ml,500 ml,130,130,No,0,26.0,Single,Hair Care & Styling,Yes,43030002,https://pcosmetics.net/product/trio-pro-conditioner-with-mixed-oils-500ml/
+Trio Pro,TRIO PRO Hair Mask - Garlic Oil,,130,130,No,0,,Single,Hair Treatments,Yes,43040001,https://pcosmetics.net/product/trio-pro-hair-mask-garlic-oil/
+Trio Pro,TRIO PRO Hair Mask - Mixed Oils,,130,130,No,0,,Single,Hair Treatments,Yes,43040002,https://pcosmetics.net/product/trio-pro-hair-mask-mixed-oils/
+Trio Pro,TRIO PRO Liquid Hand Soap - Green Lemon - 500 ml,500 ml,65,65,No,0,13.0,Single,Hand Soap,Yes,430000003,https://pcosmetics.net/product/trio-pro-liquid-hand-soap-green-lemon-500-ml/
+Trio Pro,TRIO PRO Liquid Hand Soap - Royal Oud - 500 ml,500 ml,65,65,No,0,13.0,Single,Hand Soap,Yes,430000002,https://pcosmetics.net/product/trio-pro-liquid-hand-soap-royal-oud-500-ml/
+Trio Pro,TRIO PRO Liquid Hand Soap - White Flowers - 500 ml,500 ml,65,65,No,0,13.0,Single,Hand Soap,Yes,430000001,https://pcosmetics.net/product/trio-pro-liquid-hand-soap-white-flower-500-ml/
+Trio Pro,TRIO PRO Shampoo Sulfate Free - Garlic Oil,,130,130,No,0,,Single,Shampoo,Yes,43020001,https://pcosmetics.net/product/trio-pro-shampoo-sulfate-free-garlic-oil/
+Trio Pro,TRIO PRO Shampoo Sulfate Free - Mixed Oils,,130,130,No,0,,Single,Shampoo,Yes,43020002,https://pcosmetics.net/product/trio-pro-shampoo-sulfate-free-mixed-oils/
+Trio Pro,TRIO PRO Shower Gel - Kiwi 800ml,800 ml,90,90,No,0,11.2,Single,Shower Gel,Yes,43010003,https://pcosmetics.net/product/trio-pro-shower-gel-kiwi-800ml/
+Trio Pro,TRIO PRO Shower Gel - Royal Oud 800ml,800 ml,90,90,No,0,11.2,Single,Shower Gel,Yes,43010002,https://pcosmetics.net/product/trio-pro-shower-gel-royal-oud-800ml/
+Trio Pro,TRIO PRO Shower Gel - White Flowers 800ml,800 ml,90,90,No,0,11.2,Single,Shower Gel,Yes,43010001,https://pcosmetics.net/product/trio-pro-shower-gel-white-flowers-800ml/
+Trio Pro,Trio Anti-Hair Loss Bundle,,260,260,No,0,,Bundle/offer,Bundles & Offers,Yes,6652,https://pcosmetics.net/product/trio-anti-hair-loss-bundle/
+Trio Pro,Trio Hair Lengthening Bundle,,260,260,No,0,,Bundle/offer,Bundles & Offers,Yes,6653,https://pcosmetics.net/product/trio-hair-lengthening-bundle/
+Trio Pro,Trio PRO Roll ON (Cool+ Secret )75 ml,,80,100,Yes,20,,Bundle/offer,Discounted Bundles,Yes,43060008,https://pcosmetics.net/product/trio-pro-roll-on-cool-secret-75-ml/
+Trio Pro,Trio PRO Roll ON (Fresh + Soft )75 ml,,80,100,Yes,20,,Bundle/offer,Discounted Bundles,Yes,43060009,https://pcosmetics.net/product/trio-pro-roll-on-fresh-rose-75-ml/
+Trio Pro,Trio Personal Care Bundle,,105,140,Yes,25,,Bundle/offer,Discounted Bundles,Yes,6650,https://pcosmetics.net/product/trio-personal-care-bundle/
+Trio Pro,Trio Pink Bundle,,135,180,Yes,25,,Bundle/offer,Discounted Bundles,Yes,6651,https://pcosmetics.net/product/trio-pink-bundle/
+Trio Pro,Trio Pro Hand Soap (Royal Oud + Green Lemon) 500ml,,104,130,Yes,20,,Bundle/offer,Discounted Bundles,Yes,430000012,https://pcosmetics.net/product/trio-pro-hand-soap-royal-oud-green-lemon-500ml/
+Trio Pro,Trio Pro Hand Soap (White Flowers + Royal Oud) 500ml,,111,130,Yes,15,,Bundle/offer,Discounted Bundles,Yes,430000007,https://pcosmetics.net/product/trio-pro-hand-soap-white-flowers-royal-oud-500ml/
+Trio Pro,Trio Roll-On 50ml 2 Pieces (Cool + Pure),,60,80,Yes,25,,Bundle/offer,Discounted Bundles,Yes,42000056,https://pcosmetics.net/product/trio-roll-on-50ml-2-pieces-cool-move/
+Trio Pro,Trio Roll-On 50ml 2 Pieces (Fresh + Soft),,60,80,Yes,25,,Bundle/offer,Discounted Bundles,Yes,42000055,https://pcosmetics.net/product/trio-roll-on-50ml-2-pieces-fresh-rose/
+Trio Pro,Trio Roll-On 50ml 2 Pieces (Power + Secret),,60,80,Yes,25,,Bundle/offer,Discounted Bundles,Yes,42000057,https://pcosmetics.net/product/trio-roll-on-50ml-2-pieces-power-turquoise/
+Trio Pro,Trio Shampoo + Conditioner Garlic 20%,,208,260,Yes,20,,Bundle/offer,Discounted Bundles,Yes,43020013,https://pcosmetics.net/product/trio-shampoo-conditioner-garlic-20/
+Trio Pro,Trio Shampoo + Conditioner Mixed oils 20%,,208,260,Yes,20,,Bundle/offer,Discounted Bundles,Yes,43020014,https://pcosmetics.net/product/trio-shampoo-conditioner-mixed-oils-20/
+Vebix,VEBIX Aspire Deo Roll On 48H - 50 ml,50 ml,47,55,Yes,15,94.0,Single,Deodorants & Fragrance,Yes,40610006,https://pcosmetics.net/product/vebix-aspire-deo-roll-on-48h-50-ml/
+Vebix,VEBIX Blue Active Deo Roll On 48H - 50 ml,50 ml,47,55,Yes,15,94.0,Single,Deodorants & Fragrance,Yes,40610001,https://pcosmetics.net/product/vebix-blue-active-deo-roll-on-48h-50-ml/
+Vebix,VEBIX Deo Cream 7 Days - Blue Active - 10 gm,10 g,45,45,No,0,450.0,Single,Deodorants & Fragrance,Yes,40740002,https://pcosmetics.net/product/vebix-deo-cream-7-days-blue-active-10-ml/
+Vebix,VEBIX Deo Cream 7 Days - Blue Active - 15 gm,15 g,60,60,No,0,400.0,Single,Deodorants & Fragrance,Yes,40740005,https://pcosmetics.net/product/vebix-deo-cream-7-days-blue-active-15-ml/
+Vebix,VEBIX Deo Cream 7 Days - Blue Active - 25 gm,25 g,80,80,No,0,320.0,Single,Deodorants & Fragrance,Yes,40740008,https://pcosmetics.net/product/vebix-deo-cream-7-days-blue-active-25-ml/
+Vebix,VEBIX Deo Cream 7 Days - Blue Active - 4 gm,4 g,15,15,No,0,375.0,Single,Deodorants & Fragrance,Yes,40700148,https://pcosmetics.net/product/vebix-deo-cream-7-days-blue-active-4-ml/
+Vebix,VEBIX Deo Cream 7 Days - Classic - 10 gm,10 g,45,45,No,0,450.0,Single,Deodorants & Fragrance,Yes,40740001,https://pcosmetics.net/product/vebix-deo-cream-7-days-classic-10-ml/
+Vebix,VEBIX Deo Cream 7 Days - Classic - 15 gm,15 g,60,60,No,0,400.0,Single,Deodorants & Fragrance,Yes,40740004,https://pcosmetics.net/product/vebix-deo-cream-7-days-classic-15-ml/
+Vebix,VEBIX Deo Cream 7 Days - Classic - 25 gm,25 g,80,80,No,0,320.0,Single,Deodorants & Fragrance,Yes,40740007,https://pcosmetics.net/product/vebix-deo-cream-7-days-classic-25-ml/
+Vebix,VEBIX Deo Cream 7 Days - Classic - 4 gm,4 g,15,15,No,0,375.0,Single,Deodorants & Fragrance,Yes,40700003,https://pcosmetics.net/product/vebix-deo-cream-7-days-classic-4-ml/
+Vebix,VEBIX Deo Cream 7 Days - Mystic - 10 gm,10 g,45,45,No,0,450.0,Single,Deodorants & Fragrance,Yes,40740003,https://pcosmetics.net/product/vebix-deo-cream-7-days-mystic-10-ml/
+Vebix,VEBIX Deo Cream 7 Days - Mystic - 15 gm,15 g,60,60,No,0,400.0,Single,Deodorants & Fragrance,Yes,40740006,https://pcosmetics.net/product/vebix-deo-cream-7-days-mystic-15-ml/
+Vebix,VEBIX Deo Cream 7 Days - Mystic - 25 gm,25 g,80,80,No,0,320.0,Single,Deodorants & Fragrance,Yes,40740009,https://pcosmetics.net/product/vebix-deo-cream-7-days-mystic-25-ml/
+Vebix,VEBIX Deo Cream 7 Days - Mystic - 4 gm,4 g,15,15,No,0,375.0,Single,Deodorants & Fragrance,Yes,40700149,https://pcosmetics.net/product/vebix-deo-cream-7-days-mystic-4-ml/
+Vebix,VEBIX Fresh Energy Deo Roll On 48H - 50 ml,50 ml,47,55,Yes,15,94.0,Single,Deodorants & Fragrance,Yes,40610004,https://pcosmetics.net/product/vebix-fresh-energy-deo-roll-on-48h-50-ml/
+Vebix,VEBIX Mystic Deo Roll On 48H - 50 ml,50 ml,47,55,Yes,15,94.0,Single,Deodorants & Fragrance,Yes,40610002,https://pcosmetics.net/product/vebix-mystic-deo-roll-on-48h-50-ml/
+Vebix,VEBIX Soft Powder Deo Roll On 48H - 50 ml,50 ml,47,55,Yes,15,94.0,Single,Deodorants & Fragrance,Yes,40610005,https://pcosmetics.net/product/vebix-soft-powder-deo-roll-on-48h-50-ml/
+Vebix,Vebix Deo Stick 72H Men - 50ml,50 ml,190,190,No,0,380.0,Single,Deodorants & Fragrance,Yes,40790001,https://pcosmetics.net/product/vebix-deo-stick-72h-men-50ml/
+Vebix,Vebix Deo Stick 72H Women - 50ml,50 ml,190,190,No,0,380.0,Single,Deodorants & Fragrance,Yes,40790002,https://pcosmetics.net/product/vebix-deo-stick-72h-women-50ml/
+Vebix,Vebix Roll On 72H - Black & White - Men - 50ml,50 ml,60,70,Yes,14,120.0,Single,Deodorants & Fragrance,Yes,40620005,https://pcosmetics.net/product/vebix-roll-on-72h-black-white-men-50ml/
+Vebix,Vebix Roll On 72H - Black & White - Women - 50ml,50 ml,60,70,Yes,14,120.0,Single,Deodorants & Fragrance,Yes,40620001,https://pcosmetics.net/product/vebix-roll-on-72h-black-white-women-50ml/
+Vebix,Vebix Roll On 72H - Delicate Touch - 50ml,50 ml,60,70,Yes,14,120.0,Single,Deodorants & Fragrance,Yes,40620003,https://pcosmetics.net/product/vebix-roll-on-72h-delicate-touch-50ml/
+Vebix,Vebix Roll On 72H - Fairness - 50ml,50 ml,60,70,Yes,14,120.0,Single,Deodorants & Fragrance,Yes,40620002,https://pcosmetics.net/product/vebix-roll-on-72h-fairness-50ml/
+Vebix,Vebix Roll On 72H - Fresh Wave - 50ml,50 ml,60,70,Yes,14,120.0,Single,Deodorants & Fragrance,Yes,40620006,https://pcosmetics.net/product/vebix-roll-on-72h-fresh-wave-50ml/
+Vebix,Vebix Roll On 72H - Power Sport - 50ml,50 ml,60,70,Yes,14,120.0,Single,Deodorants & Fragrance,Yes,40620007,https://pcosmetics.net/product/vebix-roll-on-72h-power-sport-50ml/
+Vebix,Vebix Roll On 72H - She Power - 50ml,50 ml,60,70,Yes,14,120.0,Single,Deodorants & Fragrance,Yes,40620004,https://pcosmetics.net/product/vebix-roll-on-72h-she-power-50ml/
+Vebix,Vebix Roll-On Fresh Wave Men’s + She Power Women’s 50ml 72 Hour Protection,,112,140,Yes,20,,Bundle/offer,Bundles & Offers,Yes,40620027,https://pcosmetics.net/product/vebix-roll-on-fresh-wave-mens-she-power-womens-50ml-72-hour-protection/
+Vebix,Vebix Roll-On Fresh Wave Men’s + fairness Women’s 50ml 72-Hour Protection,,112,140,Yes,20,,Bundle/offer,Bundles & Offers,Yes,40620025,https://pcosmetics.net/product/vebix-roll-on-fresh-wave-mens-vernis-womens-50ml-72-hour-protection/
+Vebix,Vebix Roll-On Men’s & Women’s Black & White 50ml 72-Hour Protection,,112,140,Yes,20,,Bundle/offer,Bundles & Offers,Yes,40620024,https://pcosmetics.net/product/vebix-roll-on-mens-womens-black-white-50ml-72-hour-protection/
+Vebix,Vebix Roll-On Power Sport Men’s + Delicate Touch Women’s 50ml 72 Hours Protection,,112,140,Yes,20,,Bundle/offer,Bundles & Offers,Yes,40620026,https://pcosmetics.net/product/vebix-roll-on-power-sport-mens-delicate-touch-womens-50ml-72-hours-protection/
+Vebix,Vebix Roll-On Power Sport Men’s + fairness Women’s 50ml Offer - 72 Hours Protection,,112,140,Yes,20,,Bundle/offer,Bundles & Offers,Yes,40620028,https://pcosmetics.net/product/vebix-roll-on-power-sport-mens-vernis-womens-50ml-offer-72-hours-protection/
+Vebix,Vebix Blue Active + Aspire,,88,110,Yes,20,,Bundle/offer,Discounted Bundles,Yes,40610007,https://pcosmetics.net/product/vebix-blue-active-aspire/
+Vebix,Vebix Blue Active + Mystic,,88,110,Yes,20,,Bundle/offer,Discounted Bundles,Yes,40600030,https://pcosmetics.net/product/vebix-blue-active-mystic/
+Vebix,Vebix Blue Active + Powder,,88,110,Yes,20,,Bundle/offer,Discounted Bundles,Yes,40610008,https://pcosmetics.net/product/vebix-blue-active-powder/
+Vebix,Vebix Fresh Energy + Aspire,,88,110,Yes,20,,Bundle/offer,Discounted Bundles,Yes,40610050,https://pcosmetics.net/product/vebix-fresh-energy-aspire/
+Vebix,Vebix Fresh Energy + Mystic,,88,110,Yes,20,,Bundle/offer,Discounted Bundles,Yes,40610052,https://pcosmetics.net/product/vebix-fresh-energy-mystic/
+Vebix,Vebix Fresh Energy + Powder,,88,110,Yes,20,,Bundle/offer,Discounted Bundles,Yes,40610051,https://pcosmetics.net/product/vebix-fresh-energy-powder/
+Glory,Glory Henna - Black,,55,55,No,0,,Single,Glory,Yes,40200001,https://pcosmetics.net/product/glory-henna-black/
+Glory,Glory Henna - Brown,,55,55,No,0,,Single,Glory,Yes,40200003,https://pcosmetics.net/product/glory-henna-brown/
+Glory,Glory Henna - Burgundy,,55,55,No,0,,Single,Glory,Yes,40200006,https://pcosmetics.net/product/glory-henna-burgundy/
+Glory,Glory Henna - Chestnut,,55,55,No,0,,Single,Glory,Yes,40200004,https://pcosmetics.net/product/glory-henna-chestnut/
+Glory,Glory Henna - Light Brown,,55,55,No,0,,Single,Glory,Yes,40200002,https://pcosmetics.net/product/glory-henna-light-brown/
+Glory,Glory Henna - Mahogany,,55,55,No,0,,Single,Glory,Yes,40200005,https://pcosmetics.net/product/glory-henna-mahogany/
+Bundle (mixed),Self Care Bundle,,468,492,Yes,5,,Bundle/offer,Bundles & Offers,Yes,6646,https://pcosmetics.net/product/self-care-bundle/
+Bundle (mixed),Classic Pomade Bundle,,130,130,No,0,,Bundle/offer,Discounted Bundles,Yes,6673,https://pcosmetics.net/product/classic-pomade-bundle/
+Bundle (mixed),Deep Hydration Set,,190,210,Yes,10,,Bundle/offer,Discounted Bundles,Yes,41813016,https://pcosmetics.net/product/deep-hydration-set/
+Bundle (mixed),Energy Bundle,,163,163,No,0,,Bundle/offer,Discounted Bundles,Yes,6671,https://pcosmetics.net/product/energy-bundle/
+Bundle (mixed),For Her & Him Bundle,,184,230,Yes,20,,Bundle/offer,Discounted Bundles,Yes,6663,https://pcosmetics.net/product/for-her-him/
+Bundle (mixed),Fresh & Clean Bundle,,148,185,Yes,20,,Bundle/offer,Discounted Bundles,Yes,6664,https://pcosmetics.net/product/fresh-clean-bundle/
+Bundle (mixed),Matte Paste + Roll on Bundle,,128,128,No,0,,Bundle/offer,Discounted Bundles,Yes,6674,https://pcosmetics.net/product/matte-paste-roll-on-bundle/
+Bundle (mixed),Matte Paste Bundle,,130,130,No,0,,Bundle/offer,Discounted Bundles,Yes,6672,https://pcosmetics.net/product/matte-paste-bundle/
+Bundle (mixed),One Bag Endless Care,,397,490,Yes,19,,Bundle/offer,Discounted Bundles,Yes,6647,https://pcosmetics.net/product/one-bag-endless-care/
+Bundle (mixed),Power Bundle,,163,163,No,0,,Bundle/offer,Discounted Bundles,Yes,6670,https://pcosmetics.net/product/power-bundle/
+Bundle (mixed),Shaving Bundle,,178,178,No,0,,Bundle/offer,Discounted Bundles,Yes,6676,https://pcosmetics.net/product/shaving-bundle/
+Bundle (mixed),Volumizing Cream Bundle + Roll on Bundle,,75,75,No,0,,Bundle/offer,Discounted Bundles,Yes,6675,https://pcosmetics.net/product/volumizing-cream-bundle-roll-on-bundle/
